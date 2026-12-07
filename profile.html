@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  .grad { background: linear-gradient(90deg, #38C5C8, #7be0c3 55%, #f6d365); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .field { background: #2a2a2d; border: 1px solid rgba(255,255,255,.14); }
+  /* grouped profile buttons */
+  .pf-grp { width: 100%; text-align: left; }
+  .pf-gh { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #9ca3af; margin: 0 4px 6px; }
+  .pf-list { border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .pf-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; font-size: 14px; font-weight: 600; color: #e5e7eb; background: transparent; text-align: left; }
+  .pf-row.hidden, .pf-grp.hidden { display: none; }
+  .pf-row:not(.hidden) ~ .pf-row:not(.hidden) { border-top: 1px solid rgba(255,255,255,.1); }
+  .pf-row:hover, .pf-row:focus-visible { background: rgba(255,255,255,.1); }
+  .pf-danger { color: #fca5a5; }
+  .pf-chev { width: 16px; height: 16px; opacity: .55; flex: none; }
+  .pf-btn { width: 100%; max-width: 220px; height: 36px; border-radius: 9999px; font-size: 13px; font-weight: 600; padding: 0 16px; }
+  .field:focus { outline: none; border-color: #38C5C8; }
+  #vProfile .glass-avatar { width: 88px; height: 88px; font-size: 38px !important; }
+  .pf-tag { font-size: 10px; border: 1px solid currentColor; border-radius: 99px; padding: 1px 6px; margin-left: 4px; opacity: .75; }
+  .pf-bar { height: 8px; margin-top: 8px; border-radius: 8px; background: rgba(255,255,255,.15); overflow: hidden; } .pf-bar i { display: block; height: 100%; background: #38C5C8; }
+  .glass-login-panel { justify-content: flex-start !important; padding: 16px 14px 32px !important; }
+  .pf-top { width: 100%; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; } .pf-top h1 { font-size: 20px; font-weight: 700; }
+  .pf-top button { padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.14); font-size: 14px; font-weight: 600; }
+  .pf-head { width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 20px; background: linear-gradient(135deg, #0e7c86, #063b46); margin-bottom: 18px; }
+  .pf-av { width: 68px; height: 68px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; color: #063b46; background: linear-gradient(135deg, #38C5C8, #f6d365); }
+  #pName { font-size: 22px; font-weight: 700; word-break: break-all; }
+  .pf-title { width: 100%; } #favList .pf-row { border-bottom: 1px solid rgba(255,255,255,.1); }
+  #vProfile .tts-inline .tts-card { width: 100%; } #vProfile .tts-inline .tts-row[hidden] { display: none; }
+  .idc { width: 100%; border-radius: 22px; overflow: hidden; background: var(--card); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .idc * { text-shadow: none !important; }
+  .idc header { height: 92px; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 18px; background: linear-gradient(120deg,#063b46,#0e7c86); color: #fff; font-size: 12px; border-bottom: 4px solid #f6d365; } .idc header b { font-size: 18px; }
+  .idc-main { display: flex; gap: 14px; padding: 0 18px; } .idc-main > div:last-child { padding-top: 12px; min-width: 0; }
+  #pAvatar { position: relative; width: 94px; height: 112px; margin-top: -30px; flex: none; border-radius: 16px; border: 4px solid var(--card); background: #d5f1f2; color: #063b46; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; }
+  .idc #pName { color: var(--text); font-size: 22px; font-weight: 700; word-break: break-all; }
+  .idc-no { display: inline-block; margin-top: 6px; font-size: 12px; color: #063b46; background: #e0f5f6; padding: 3px 10px; border-radius: 99px; }
+  .idc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px; } .idc-grid .wide { grid-column: 1 / -1; }
+  .idc dt { font-size: 11px; color: var(--muted); } .idc dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .idc #dStatus { filter: brightness(.65); } html[data-theme=dark] .idc #dStatus { filter: none; }
+  .idc .pf-bar { height: 7px; background: var(--line); } .idc .pf-bar i { background: #0e7c86; }
+  .chip { display: inline-block; font-size: 12px; border: 1px solid #7ccbd0; border-radius: 99px; padding: 4px 11px; margin: 3px 4px 0 0; }
+  .idc-sync { width: 100%; display: flex; justify-content: center; gap: 10px; font-size: 12px; padding: 10px 0 0; } .idc-sync.hidden { display: none; } .idc-sync button { color: #38C5C8; font-weight: 600; }
+  html[data-style=solid] .pf-list, html[data-theme=light][data-style=solid] .pf-top button { background: var(--card) !important; border-color: var(--line); }
+  html[data-style=solid] body :is(.pf-row, .pf-top h1, .pf-top button, #vProfile ~ * h2) { color: var(--text) !important; }
+  html[data-style=solid] body .pf-row.pf-danger { color: #dc2626 !important; }
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body class="glass-page glass-dark bg-[#0b0e13] text-white font-sans flex flex-col min-h-[100dvh]">
+<main class="flex-1 flex">
+
+  <!-- Right: sign-in panel -->
+  <section class="glass-login-panel w-full lg:w-auto lg:flex-1 min-w-0 bg-[#1c1c1e] flex flex-col items-center justify-center px-6 py-10">
+    <div class="w-full" style="max-width:640px">
+      <!-- Returning profile -->
+      <div id="vProfile" class="flex flex-col items-center">
+        <div class="pf-top"><button id="btnContinue" type="button">&larr; Back</button><h1>My profile</h1></div>
+        <article class="idc" aria-label="Profile card">
+          <header><b>TaraTol</b><span>Camarines Norte</span></header>
+          <div class="idc-main"><div id="pAvatar" aria-hidden="true"></div>
+            <div><p id="pName"></p><p class="idc-no">Member no. <span id="dId"></span></p></div></div>
+          <span id="dUser" hidden></span>
+          <dl class="idc-grid"><div><dt>Joined</dt><dd id="dJoined"></dd></div><div><dt>Account</dt><dd id="dStatus"></dd></div>
+            <div class="wide"><dt>Email</dt><dd id="pEmail"></dd></div>
+            <div class="wide"><dt>Achievements</dt><dd id="achPct"></dd><div class="pf-bar"><i id="achBar"></i></div></div>
+            <div class="wide"><dt>Favorite spots</dt><dd id="favCard"></dd></div></dl>
+        </article>
+        <div id="dSyncRow" class="idc-sync"><span id="dSync"></span> <button id="btnSyncNow" type="button">Sync now</button></div>
+        <div id="pfGroups" class="mt-6 w-full flex flex-col gap-4">
+          
+          <section class="pf-grp" aria-labelledby="gAcc"><h3 id="gAcc" class="pf-gh">Account</h3>
+            <div class="pf-list">
+              <button id="btnEmail" type="button" class="hidden pf-row"><span>Add your email</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button id="btnFav" type="button" class="pf-row"><span>Favorite spots</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button id="btnSettings" type="button" class="pf-row"><span>Settings</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button id="btnChangePw" type="button" class="pf-row"><span>Change password</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button id="btnSecurity" type="button" class="pf-row"><span>Recovery question</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </section>
+          
+          <section class="pf-grp" aria-labelledby="gSes"><h3 id="gSes" class="pf-gh">Session</h3>
+            <div class="pf-list">
+              <button id="btnNew1" type="button" class="pf-row pf-danger"><span>Log out</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button id="btnDelete" type="button" class="hidden pf-row pf-danger"><span>Delete my account</span><svg class="pf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div data-no-result id="vFav" class="hidden flex flex-col gap-3"><h2 class="text-2xl font-semibold">Favorite spots</h2>
+        <div class="pf-list"><ul id="favList"></ul><div class="flex gap-2 p-3"><input id="favInput" list="favOpts" class="field h-11 rounded-xl px-3 text-sm flex-1 min-w-0" aria-label="Spot name" placeholder="Search a spot"><datalist id="favOpts"></datalist><button id="favAdd" type="button" class="pf-btn bg-turquoise text-tealDark" style="width:auto">Add favorite</button></div></div><button type="button" id="favBack" class="text-sm text-gray-400 mt-2">&larr; Back to profile</button></div>
+      <div id="vSettings" class="hidden flex flex-col gap-3"><h2 class="text-2xl font-semibold">Settings</h2><div id="pfSettings"></div><button type="button" id="setBack" class="text-sm text-gray-400 mt-2">&larr; Back to profile</button></div>
+
+      <!-- Change password (signed in) -->
+      <form id="vChange" class="hidden flex flex-col gap-3" novalidate>
+        <h2 class="text-2xl font-semibold mb-3">Change password</h2>
+        <input id="cOld" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Current password" aria-label="Current password" autocomplete="current-password">
+        <input id="cNew" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="New password (at least 8 characters)" aria-label="New password" autocomplete="new-password">
+        <input id="cNew2" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password">
+        <p id="cErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="cSubmit" class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Update password</button>
+        <button id="cBack" type="button" class="text-sm text-gray-400 hover:text-white mt-1">&larr; Back to profile</button>
+      </form>
+
+      <!-- Recovery question (signed in) -->
+      <form id="vDelete" class="hidden flex flex-col gap-3" novalidate>
+        <h2 class="text-2xl font-semibold">Delete my account</h2>
+        <p id="dState" role="status" class="hidden text-sm rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-200 px-3 py-2"></p>
+        <input id="dReason" class="field h-12 rounded-xl px-4 text-sm" placeholder="Reason (optional)" aria-label="Reason" maxlength="300" autocomplete="off">
+        <input id="dPw" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Your password" aria-label="Your password" autocomplete="current-password">
+        <p id="dErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="dSubmit" class="h-11 rounded-full bg-red-500 text-white font-semibold hover:brightness-110">Request deletion</button>
+        <button id="dCancel" type="button" class="hidden h-11 rounded-full border border-turquoise text-turquoise font-semibold hover:bg-turquoise/10">Cancel my request</button>
+        <button id="dBack" type="button" class="text-sm text-gray-400 hover:text-white mt-1">&larr; Back to profile</button>
+      </form>
+
+      <form id="vEmail" class="hidden flex flex-col gap-3" novalidate>
+        <h2 class="text-2xl font-semibold">Add your email</h2>
+        <input id="eEmail" type="email" class="field h-12 rounded-xl px-4 text-sm" placeholder="Email address" aria-label="Email address" autocomplete="email" inputmode="email" autocapitalize="none">
+        <input id="ePw" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Current password" aria-label="Current password" autocomplete="current-password">
+        <p id="eErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="eSubmit" class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Send confirmation email</button>
+        <button id="eBack" type="button" class="text-sm text-gray-400 hover:text-white mt-1">&larr; Back to profile</button>
+      </form>
+
+      <form id="vSecurity" class="hidden flex flex-col gap-3" novalidate>
+        <h2 class="text-2xl font-semibold mb-3">Recovery question</h2>
+        <select id="qSel" class="field h-12 rounded-xl px-3 text-sm" aria-label="Recovery question"></select>
+        <input id="qAns" class="field h-12 rounded-xl px-4 text-sm" placeholder="Your answer" aria-label="Recovery answer" autocomplete="off">
+        <input id="qPw" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Current password" aria-label="Current password" autocomplete="current-password">
+        <p id="qErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="qSubmit" class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Save recovery question</button>
+        <button id="qBack" type="button" class="text-sm text-gray-400 hover:text-white mt-1">&larr; Back to profile</button>
+      </form>
+    </div>
+
+    
+      </section>
+</main>
+
+
+<!-- Log out confirmation -->
+<style>
+  #outModal { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.6); }
+  #outModal.open { display: flex; }
+  #outModal .out-box { width: 100%; max-width: 360px; border-radius: 24px; background: #1c1c1e; border: 1px solid rgba(255,255,255,.15); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  #outModal h2 { font-size: 20px; font-weight: 600; margin: 0; }
+  #outModal p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #d1d5db; }
+  #outModal .out-row { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  #outModal .out-row button { flex: 1 1 140px; height: 44px; border-radius: 9999px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  #outCancel { background: rgba(255,255,255,.1); color: #f3f4f6; border: 0; }
+  #outOk { background: transparent; color: #f87171; border: 1px solid #f87171; }
+</style>
+<div id="outModal" role="presentation">
+  <div class="out-box" role="alertdialog" aria-modal="true" aria-labelledby="outTitle" aria-describedby="outText">
+    <h2 id="outTitle">Log out of TaraTol?</h2>
+    <p id="outText">You will be signed out of this account on this device. Your diary, photos and settings stay saved and will be here when you log back in.</p>
+    <div class="out-row">
+      <button id="outCancel" type="button">Stay logged in</button>
+      <button id="outOk" type="button">Yes, log out</button>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="supabase.js"></script>
+<script src="sync.js"></script>
+<script src="tara-voice.js"></script>
+<script src="settings.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const { K, QUESTIONS, users, saveUsers, norm, newSalt, hashPw, hashAnswer } = window.TTAuth;
+  const current = localStorage.getItem(K.session);
+  if (!(current && users()[current])) { location.replace('login.html'); return; }   // not signed in: go to the log-in page
+
+  const views = ['vProfile', 'vChange', 'vEmail', 'vDelete', 'vSecurity', 'vFav', 'vSettings'];
+  const show = id => { views.forEach(v => $(v).classList.toggle('hidden', v !== id)); ['cErr', 'qErr', 'eErr', 'dErr'].forEach(e => $(e).textContent = ''); };
+  const opts = QUESTIONS.map(q => `<option value="${q}">${q}</option>`).join('');
+  $('qSel').innerHTML = opts;
+
+  const isAdminAcct = users()[current].role === 'admin';   // admin password and recovery are managed in admin.html > Settings only
+  if (isAdminAcct) { $('btnChangePw').classList.add('hidden'); $('btnSecurity').classList.add('hidden'); }
+  $('pName').textContent = current; $('pAvatar').textContent = current[0].toUpperCase();
+  // Account details card: member ID, username, email, join date, where the account lives
+  const renderDetails = () => {
+    const u = users()[current] || {}, admin = u.role === 'admin';
+    $('dUser').textContent = current;
+    $('pEmail').textContent = u.email || (admin ? 'Not used for admin accounts' : 'Not added yet');
+    $('dId').textContent = admin ? 'Admin' : u.no ? String(u.no).padStart(4, '0') : '\u2014';
+    if (!admin && !u.no) $('dId').title = u.email ? 'Assigned on your next online log in' : 'Assigned when you add your email';
+    const d = new Date(u.joined || u.created || ''); $('dJoined').textContent = isNaN(d) ? '\u2014' : d.toLocaleDateString('en-PH', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dt = u.del && u.del.scheduled_for ? new Date(u.del.scheduled_for).toLocaleDateString('en-PH', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    $('dStatus').textContent = admin ? 'Admin (this device)' : u.del && u.del.status === 'approved' ? 'Deletion on ' + dt : u.del && u.del.status === 'pending' ? 'Deletion requested' : !u.email ? 'This device only' : u.sb ? 'Online \u2713' : 'Email not confirmed yet';
+    $('dStatus').style.color = u.del && u.del.status !== 'declined' ? '#fbbf24' : !admin && u.email && u.sb ? '#4ade80' : '';
+    $('btnDelete').classList.toggle('hidden', admin);
+  };
+  renderDetails();
+  const syncGroups = () => document.querySelectorAll('#pfGroups .pf-grp').forEach(g => g.classList.toggle('hidden', !g.querySelector('.pf-row:not(.hidden)')));
+  new MutationObserver(syncGroups).observe($('pfGroups'), { subtree: true, attributes: true, attributeFilter: ['class'] }); syncGroups();
+
+  // Online data sync (sync.js): diary, photos, albums and settings are kept in the database for online accounts
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const renderSync = () => {
+    const row = $('dSyncRow'), on = window.TTSync && TTSync.isOnlineAccount();
+    row.classList.toggle('hidden', !on); if (!on) return;
+    const s = TTSync.status(), last = s.last || Number((JSON.parse(localStorage.getItem('taratol_sync_state:' + current) || '{}')).last) || 0;
+    const txt = { syncing: 'Syncing\u2026', offline: 'Waiting for connection', login: 'Log in again to sync', error: s.msg || 'Sync problem' }[s.state];
+    $('dSync').textContent = txt || (last ? 'Synced ' + ago(last) + (s.msg ? ' \u00b7 ' + s.msg : '') : 'Not synced yet');
+    $('dSync').style.color = s.state === 'error' || s.state === 'login' ? '#fbbf24' : s.state === 'ok' ? '#4ade80' : '';
+    $('btnSyncNow').disabled = s.state === 'syncing';
+  };
+  if (window.TTSync) { TTSync.onStatus(renderSync); $('btnSyncNow').onclick = async () => {
+    await TTBusy.run($('btnSyncNow'), () => TTSync.run());
+    const st = TTSync.status();
+    if (st.state === 'offline') TTDialog.alert('There is no internet connection right now. Your changes stay on this device and will upload when you are back online.', { title: 'Could not sync' });
+    else if (st.state === 'login') TTDialog.alert('Please log in again to sync your data.', { title: 'Could not sync' });
+    else if (st.state === 'error') TTDialog.alert(st.msg || 'Something went wrong while syncing. Please try again.', { title: 'Could not sync' });
+    else TTDialog.done('Your diary, photos and settings are saved online.', { title: 'Synced' });
+    renderSync();
+  }; setInterval(renderSync, 30000); renderSync(); } else $('dSyncRow').classList.add('hidden');
+  if (!isAdminAcct && !users()[current].email) $('btnEmail').classList.remove('hidden');   // older device-only accounts can add an email
+  $('btnSecurity').firstElementChild.textContent = users()[current].qa ? 'Change recovery question' : 'Set recovery question';
+  show('vProfile');
+
+  const openSettings = () => { show('vSettings'); if (!$('ttsOv')) window.TTSettings.openModal($('pfSettings')); };
+  $('btnSettings').onclick = openSettings; $('btnFav').onclick = () => show('vFav');
+  $('favBack').onclick = $('setBack').onclick = () => show('vProfile');
+  if (location.hash === '#settings') openSettings();
+  $('btnContinue').onclick = () => { location.href = 'dashboard.html'; };
+  // Log out asks first, so a stray tap cannot sign the person out
+  const outModal = $('outModal');
+  const closeOut = () => { outModal.classList.remove('open'); $('btnNew1').focus(); };
+  $('btnNew1').onclick = () => { outModal.classList.add('open'); $('outCancel').focus(); };
+  $('outCancel').onclick = closeOut;
+  outModal.addEventListener('click', e => { if (e.target === outModal) closeOut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && outModal.classList.contains('open')) closeOut(); });
+  $('outOk').onclick = async () => {                 // confirmed: send any last changes, forget the online sign-in on this device, then go to the log-in page
+    $('outOk').disabled = true;
+    try { if (window.TTSync && TTSync.isOnlineAccount()) await Promise.race([TTSync.run(), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
+    if (window.TTSupa) TTSupa.clearSession(current);
+    localStorage.removeItem(K.session);
+    localStorage.removeItem(K.last);
+    location.href = 'login.html';
+  };
+  $('btnChangePw').onclick = () => { ['cOld', 'cNew', 'cNew2'].forEach(i => $(i).value = ''); show('vChange'); };
+  // ----- Delete my account: online accounts send a request for an admin to approve; device-only accounts are removed here -----
+  const openDelete = () => {
+    const u = users()[current] || {}, st = u.del && u.del.status !== 'declined' ? u.del : null, online = !!u.email;
+    $('dReason').value = ''; $('dPw').value = '';
+    $('dReason').classList.toggle('hidden', !online || !!st);
+    $('dSubmit').textContent = online ? 'Request deletion' : 'Delete from this device'; $('dSubmit').classList.toggle('hidden', !!st);
+    $('dCancel').classList.toggle('hidden', !st);
+    const when = st && st.scheduled_for ? new Date(st.scheduled_for).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    $('dState').textContent = st ? (st.status === 'approved' ? 'Approved. Your account will be deleted on ' + when + '. Enter your password to cancel.' : 'Waiting for an admin to approve your request. Enter your password to cancel it.') : '';
+    $('dState').classList.toggle('hidden', !st);
+    show('vDelete');
+  };
+  $('btnDelete').onclick = openDelete; $('dBack').onclick = () => show('vProfile');
+  const delErr = { invalid: 'Password is incorrect.', unconfirmed: 'Please confirm your email first.', offline: 'You need an internet connection for this.', error: 'Could not send the request. Please try again.' };
+  const delSave = (del) => { const all = users(); if (all[current]) { all[current].del = del; saveUsers(all); } renderDetails(); };
+  $('vDelete').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('dSubmit'); btn.disabled = true; const err = m => { $('dErr').textContent = m; };
+    try {
+      const all = users(), u = all[current], pw = $('dPw').value;
+      if (!u) return err('Please log in again.');
+      if (!pw || await hashPw(pw, u.salt) !== u.hash) return err('Password is incorrect.');
+      if (!u.email) {                                              // device-only account: remove it here
+        if (!(await TTDialog.confirm('Delete "' + current + '" and everything saved under it on this device?', { title: 'Delete account', ok: 'Delete account', cancel: 'Keep it', danger: true }))) return;
+        delete all[current]; saveUsers(all);
+        Object.keys(localStorage).filter(k => k.indexOf('taratol_') === 0 && k.endsWith(':' + current)).forEach(k => localStorage.removeItem(k));
+        localStorage.removeItem(K.session); location.href = 'index.html'; return;
+      }
+      const r = await TTSupa.requestDeletion(u.email, pw, $('dReason').value.trim());
+      if (!r.ok) return err(delErr[r.reason] || delErr.error);
+      delSave(r.del); show('vProfile');
+      TTDialog.done('Your deletion request was sent. An admin will review it before the account is removed. You can cancel it any time before then.', { title: 'Request sent' });
+    } catch (ex) { err(ex.message); } finally { btn.disabled = false; }
+  });
+  $('dCancel').onclick = async () => {
+    const u = users()[current], pw = $('dPw').value; $('dErr').textContent = '';
+    if (!u || !pw || await hashPw(pw, u.salt) !== u.hash) { $('dErr').textContent = 'Password is incorrect.'; return; }
+    $('dCancel').disabled = true;
+    const r = await TTSupa.cancelDeletion(u.email, pw); $('dCancel').disabled = false;
+    if (!r.ok) { $('dErr').textContent = delErr[r.reason] || delErr.error; return; }
+    delSave(null); show('vProfile');
+    TTDialog.done('Your deletion request was cancelled. Your account stays as it is.', { title: 'Request cancelled' });
+  };
+  $('btnEmail').onclick = () => { $('eEmail').value = ''; $('ePw').value = ''; show('vEmail'); };
+  $('eBack').onclick = () => show('vProfile');
+  $('vEmail').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('eSubmit'); btn.disabled = true; const err = m => { $('eErr').textContent = m; };
+    try {
+      const all = users(), u = all[current], email = norm($('eEmail').value), pw = $('ePw').value;
+      if (!u) return err('Please log in again.');
+      if (!window.TTSupa || !TTSupa.validEmail(email)) return err('Enter a valid email address.');
+      if (await hashPw(pw, u.salt) !== u.hash) return err('Current password is incorrect.');
+      const r = await TTSupa.signup(current, email, pw);   // creates the online account for this username and emails the confirmation link
+      if (!r.ok) return err(({
+        taken: 'That username already belongs to another online account, so this account cannot be linked. Create a new account instead.',
+        'email-taken': 'That email is already registered to another account.',
+        offline: 'You need an internet connection to add an email.'
+      })[r.reason] || r.msg || 'Could not add the email. Please try again.');
+      u.email = email; if (r.session) u.sb = 1; saveUsers(all);
+      $('btnEmail').classList.add('hidden'); renderDetails();
+      show('vProfile');
+      TTDialog.done(r.session ? 'Your email was added to this account.' : 'We sent you a confirmation email. Open the link in it to finish.', { title: r.session ? 'Email added' : 'Check your email' });
+    } catch (ex) { err(ex.message); } finally { btn.disabled = false; }
+  });
+  $('btnSecurity').onclick = () => { $('qAns').value = ''; $('qPw').value = ''; show('vSecurity'); };
+  $('cBack').onclick = $('qBack').onclick = () => show('vProfile');
+
+  $('vChange').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('cSubmit'); btn.disabled = true; const err = m => { $('cErr').textContent = m; };
+    try {
+      const all = users(), u = all[current];
+      if (!u) return err('Please log in again.');
+      if (u.role === 'admin') return err('Admin passwords are changed in the Admin page, under Settings.');
+      if (await hashPw($('cOld').value, u.salt) !== u.hash) return err('Current password is incorrect.');
+      if ($('cNew').value.length < 8) return err('New password must be at least 8 characters.');
+      if ($('cNew').value !== $('cNew2').value) return err('New passwords do not match.');
+      if ($('cNew').value === $('cOld').value) return err('Choose a password different from the current one.');
+      u.salt = newSalt(); u.hash = await hashPw($('cNew').value, u.salt); saveUsers(all);
+      if (window.TTSupa && u.email) TTSupa.changePassword(u.email, $('cOld').value, $('cNew').value);   // same change on the server (best effort)
+      show('vProfile'); $('btnChangePw').textContent = 'Password updated \u2713'; setTimeout(() => { $('btnChangePw').textContent = 'Change password'; }, 3000);
+      TTDialog.done('Your password was changed. Use the new one the next time you log in.', { title: 'Password updated' });
+    } catch (ex) { err(ex.message); } finally { btn.disabled = false; }
+  });
+
+  $('vSecurity').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('qSubmit'); btn.disabled = true; const err = m => { $('qErr').textContent = m; };
+    try {
+      const all = users(), u = all[current];
+      if (!u) return err('Please log in again.');
+      if (u.role === 'admin') return err('Admin recovery is set up in the Admin page, under Settings.');
+      if (norm($('qAns').value).length < 2) return err('Add an answer to your recovery question.');
+      if (await hashPw($('qPw').value, u.salt) !== u.hash) return err('Current password is incorrect.');
+      const aSalt = newSalt(); u.q = $('qSel').value; u.qa = { salt: aSalt, hash: await hashAnswer($('qAns').value, aSalt) }; saveUsers(all);
+      $('btnSecurity').firstElementChild.textContent = 'Change recovery question'; show('vProfile');
+      TTDialog.done('Your recovery question was saved. You can use it to get back into your account.', { title: 'Recovery question saved' });
+    } catch (ex) { err(ex.message); } finally { btn.disabled = false; }
+  });
+})();
+</script>
+<script src="places.js"></script>
+<script src="featured.js"></script>
+<script src="all-places.js"></script>
+<script src="card.js"></script>
+<script src="notice-bar.js"></script>
+<script src="footer.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="field-check.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #F4F6F7; }
+
+/* ---- Navigation: slim icon rail by default (like Pinterest), full sidebar on wide screens ---- */
+body.has-nav { padding-left: 72px; }
+#sideNav { position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: 72px; display: flex; flex-direction: column; align-items: center;
+  padding: 14px 0; background: #063B46; color: #fff; border-right: 1px solid rgba(255,255,255,.1); overflow-x: hidden; overflow-y: auto; }
+#sideNav .nav-label { display: none; }
+#sideNav .nav-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+#sideNav .nav-brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; }
+#sideNav .nav-group { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+#sideNav .nav-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 48px; height: 48px; border-radius: 12px;
+  color: rgba(255,255,255,.7); font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 8px; }
+#sideNav .nav-group .nav-item { margin-bottom: 0; }
+#sideNav .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+#sideNav .nav-item.active { background: rgba(255,255,255,.14); color: #fff; }
+#sideNav .nav-item.active svg { color: #38C5C8; }
+#sideNav .nav-plus { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px;
+  background: #38C5C8; color: #063B46; font-weight: 700; font-size: 22px; line-height: 1; }
+#sideNav .nav-sep { width: 28px; height: 1px; margin: 14px 0; background: rgba(255,255,255,.12); }
+#sideNav .nav-bottom { margin-top: auto; padding-top: 14px; width: 100%; display: flex; flex-direction: column; align-items: center; }
+#sideNav .nav-bottom .nav-item { margin-bottom: 0; }
+
+@media (min-width: 768px) {
+  body.has-nav { padding-left: 260px; }
+  #sideNav { left: 12px; top: 12px; bottom: 12px; width: 236px; padding: 12px; align-items: stretch; border: 0; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #sideNav .nav-label { display: inline; }
+  #sideNav .nav-logo { padding: 4px 8px 0; }
+  #sideNav .nav-group { align-items: stretch; }
+  #sideNav .nav-item { width: 100%; justify-content: flex-start; padding: 0 12px; }
+  #sideNav .nav-new, #sideNav .nav-item:has(.nav-plus) { padding: 0 8px; }
+  #sideNav .nav-sep { width: 100%; }
+  #sideNav .nav-bottom { align-items: stretch; }
+}
+
+/* Smooth cross-fade between pages; the nav stays put while the content changes. */
+@view-transition { navigation: auto; }
+#sideNav { view-transition-name: sidenav; }
+::view-transition-group(root) { animation-duration: 0.18s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

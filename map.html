@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TaraTol - Map &amp; Navigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="nav-guide.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="cn-boundaries.js"></script>
+<script src="featured.js"></script>
+<script src="places.js"></script>
+<script src="extra-places.js"></script>
+<script src="all-places.js"></script>
+<script src="admin-overlay.js"></script>
+<style>
+  body { overflow-x: hidden; } .hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* Vector icons used inside popups, lists and chips (no emoji anywhere) */
+  .tt-ico { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: 4px; flex-shrink: 0; }
+  .tt-ico.star { color: #d98300; }
+  /* Featured star marker, list styling and legend */
+  .featured-pin { position: relative; }
+  .featured-pin .fp-star { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff;
+    background: linear-gradient(135deg, #FFD84D, #FF9B50); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 4px 12px rgba(255,155,80,.65); }
+  .featured-pin .fp-star svg { width: 18px; height: 18px; display: block; filter: drop-shadow(0 1px 1px rgba(120,60,0,.45)); }
+  .featured-pin .fp-ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(255,196,60,.9); animation: fpPulse 1.8s ease-out infinite; }
+  @keyframes fpPulse { 0% { transform: scale(.75); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .featured-pin .fp-ring { animation: none; } }
+  .featured-pin:hover .fp-star { transform: scale(1.15); }
+  .featured-pin .fp-star { transition: transform .18s ease; }
+  .featured-group { background: linear-gradient(135deg, rgba(255,236,170,.85), rgba(255,200,130,.7)); border: 1px solid rgba(255,255,255,.7); }
+  .featured-star { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #FFD84D, #FF9B50); color: #fff; }
+  .featured-star svg { width: 14px; height: 14px; display: block; }
+  .featured-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; color: #7a4100; background: linear-gradient(135deg, #FFE48A, #FFC15A); border-radius: 9999px; padding: 2px 8px; white-space: nowrap; line-height: 1.3; }
+  .featured-chip svg { width: 10px; height: 10px; display: block; }
+  #townsAccordion h3 { flex-wrap: wrap; row-gap: 4px; }
+  #townsAccordion h3 > span:first-child { flex-shrink: 0; }
+  .featured-item { transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+  .featured-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255,155,80,.35); }
+  .map-legend { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.92); border-radius: 12px; padding: 6px 10px; font: 600 11px Inter, sans-serif; color: #334155; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .map-legend .lg-star { display: inline-flex; width: 16px; height: 16px; border-radius: 50%; align-items: center; justify-content: center; color: #fff; background: linear-gradient(135deg, #FFD84D, #FF9B50); }
+  .map-legend .lg-star svg { width: 10px; height: 10px; display: block; }
+  .map-legend .lg-pin { width: 10px; height: 10px; border-radius: 50%; background: #FF9B50; display: inline-block; }
+  /* Add-to-featured prompts, popup buttons, toast */
+  .tt-pop { font-family: Inter, sans-serif; min-width: 190px; }
+  .tt-pop-q { font-weight: 700; font-size: 13px; color: #063B46; }
+  .tt-pop-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+  .tt-pop-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tt-btn { display: inline-flex; align-items: center; border: 0; border-radius: 9999px; padding: 7px 12px; font: 700 11px Inter, sans-serif; cursor: pointer; transition: transform .12s ease, filter .12s ease; }
+  .tt-btn:hover { filter: brightness(1.06); transform: translateY(-1px); } .tt-btn:active { transform: scale(.97); }
+  .tt-btn-feat { background: linear-gradient(135deg, #FFD84D, #FF9B50); color: #5a2f00; }
+  .tt-btn-ghost { background: #e5e7eb; color: #334155; }
+  .tt-btn-del { background: #fee2e2; color: #991b1b; }
+  .tt-hint { font-size: 10px; color: #64748b; margin-top: 6px; }
+  .tt-link { display: inline-flex; align-items: center; margin-top: 8px; font: 700 11px Inter, sans-serif; color: #0e7c86; text-decoration: none; }
+  .tt-link:hover { text-decoration: underline; }
+  #ttToast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); z-index: 2500; max-width: 90vw; background: rgba(6,59,70,.92); color: #fff; font: 600 13px Inter, sans-serif; padding: 10px 18px; border-radius: 9999px; box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  #ttToast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* Search result marker (vector pin) */
+  .mp-found-pin { filter: drop-shadow(0 3px 5px rgba(4,40,52,.45)); }
+  .mp-admin-pin span { display: flex; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; color: #fff; background: #0e7c86; border: 2px solid #fff; box-shadow: 0 3px 6px rgba(4,40,52,.45); }
+  .mp-admin-pin.spot span { background: #d9480f; }
+  .mp-admin-pin svg { width: 16px; height: 16px; }
+  .mp-found-pin svg { width: 34px; height: 34px; display: block; color: #0e7c86; }
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body data-page="map" class="glass-page flex flex-col h-[100dvh] text-textDark overflow-x-hidden">
+<script src="tara-voice.js"></script>
+<script src="settings.js"></script>
+<script src="nav-early.js"></script>
+<div class="px-5 pt-7 pb-3 shrink-0 bg-tealDark text-white shadow-md">
+    <h1 class="font-serif text-2xl font-bold">Map &amp; Navigation</h1>
+    <p class="text-turquoise text-xs mt-0.5 font-semibold">12 Towns &bull; Featured spots &bull; Search a place, then start the turn-by-turn guide</p>
+</div>
+
+<main id="navStage" class="relative flex-1 min-h-0">
+    <div id="map" role="application" aria-label="Province map"></div>
+
+    <!-- Search: one compact bar floating over the map -->
+    <div id="mapSearchBox" class="mp-search" role="search">
+        <svg class="mp-search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="mapSearch" type="search" role="combobox" aria-label="Search a place" aria-expanded="false" aria-controls="mapResults" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search a place">
+        <button id="mapSearchClear" type="button" class="mp-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <ul id="mapResults" class="mp-results" role="listbox" aria-label="Matching places" hidden></ul>
+    </div>
+
+    <!-- The live guide (distance, next turn, voice, fares) is placed here by nav-guide.js -->
+    <div id="navDock" class="nav-dock"></div>
+
+    <!-- Towns, resorts and Featured Spots (drawer) -->
+    <button id="drawerBtn" type="button" class="mp-drawer-btn" aria-expanded="false" aria-controls="townsDrawer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <span>Towns</span>
+    </button>
+    <aside id="townsDrawer" class="mp-drawer" aria-label="Towns, resorts and featured spots" hidden>
+        <div class="mp-drawer-head">
+            <div class="mp-drawer-title">Towns &amp; Featured Spots</div>
+            
+        </div>
+        <div class="mp-drawer-body hide-scrollbar">
+            <div class="flex flex-col gap-3" id="townsAccordion">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </aside>
+    <div id="ttToast" role="status" aria-live="polite"></div>
+</main>
+
+<!-- Asked before any link takes the visitor away while the guide is running (leaving the page stops it) -->
+<div id="leaveNav" class="mp-modal mp-modal-fixed" hidden>
+    <div class="mp-modal-card" role="alertdialog" aria-modal="true" aria-labelledby="lnTitle" aria-describedby="lnText">
+        <h2 id="lnTitle">Leave the map?</h2>
+        <p id="lnText" class="mp-modal-note">Your navigation is still running. Going to another page will stop it, and you would have to start it again.</p>
+        <div class="mp-modal-btns"><button type="button" id="lnLeave" class="mp-mbtn">Leave and stop</button><button type="button" id="lnStay" class="mp-mbtn pri">Stay on the map</button></div>
+    </div>
+</div>
+
+<script>
+    const municipalitiesData = [
+        {
+            name: "Daet (Capital)",
+            key: "Daet",
+            tag: "Commercial & Surf Hub",
+            center: [14.1062, 122.9426],
+            resorts: [
+                {name: "Bagasbas Lighthouse Hotel Resort", coords: [14.128, 122.978]},
+                {name: "Pineapple Island Resort", coords: [14.105, 122.935]},
+                {name: "Nathaniel Hotel", coords: [14.112, 122.95]},
+                {name: "Dolor Hotel", coords: [14.11, 122.945]},
+                {name: "Zenaida's Palace", coords: [14.118, 122.93]},
+                {name: "One Platinum Hotel", coords: [14.1164, 122.9494]},
+                {name: "Wiltan Hotel", coords: [14.108, 122.94]},
+                {name: "Villa Mila Hotel and Garden Resort", coords: [14.113, 122.942]},
+                {name: "Zams Garden Resort", coords: [14.1184, 122.9454]},
+                {name: "Groundwater Private Resort", coords: [14.125, 122.975]}
+            ]
+        },
+        {
+            name: "Labo",
+            key: "Labo",
+            tag: "Agricultural & Waterfalls Hub",
+            center: [14.1185, 122.6965],
+            resorts: [
+                {name: "Bato-Balani Spring Resort", coords: [14.165, 122.81]},
+                {name: "Saltahan Falls Nature Park", coords: [14.145, 122.82]},
+                {name: "Kukoy's Resort", coords: [14.15, 122.828]},
+                {name: "Ten7 Resort", coords: [14.142, 122.815]},
+                {name: "Labo Golden River Resort", coords: [14.149, 122.824]},
+                {name: "San Jose Spring Resort", coords: [14.1544, 122.8274]},
+                {name: "Maligaya Tourist Inn", coords: [14.16, 122.845]},
+                {name: "Bicolandia River Lodge", coords: [14.1504, 122.8194]},
+                {name: "Amah Ritz Hotel", coords: [14.175, 122.8]}
+            ]
+        },
+        {
+            name: "Paracale",
+            key: "Paracale",
+            tag: "Gold Mining & Calaguas Gateway",
+            center: [14.2585, 122.7933],
+            resorts: [
+                {name: "Maculabo Island Resort", coords: [14.3038, 122.7352]},
+                {name: "Batobalani Resort", coords: [14.2458, 122.7418]},
+                {name: "Cribe Cocofarm and Beach Resort", coords: [14.3062, 122.7326]},
+                {name: "Frias Farm Resort", coords: [14.302, 122.7309]},
+                {name: "Greenland Resort", coords: [14.3, 122.7339]},
+                {name: "Moya's Resort", coords: [14.2481, 122.7392]},
+                {name: "Rojo's Resort", coords: [14.3081, 122.7365]}
+            ]
+        },
+        {
+            name: "Mercedes",
+            key: "Mercedes",
+            tag: "Island & Fishing Capital",
+            center: [13.9314, 123.0681],
+            resorts: [
+                {name: "Palms Farm Resort", coords: [14.1042, 122.9956]},
+                {name: "Villa Mila (Mercedes Branch)", coords: [14.085, 123.01]},
+                {name: "Apuao Grande Island Resort", coords: [14.1099, 123.0255]},
+                {name: "Cayucyucan Beach Resort", coords: [14.0954, 122.9989]},
+                {name: "Mercedes Country Lodge", coords: [14.1072, 122.9853]},
+                {name: "Canimog Island Resort", coords: [14.103, 123.002]},
+                {name: "Caringo Island Resort", coords: [14.1219, 122.9939]},
+                {name: "Mercedes Fish Port Resort", coords: [14.1081, 122.9797]},
+                {name: "Quinacuban Beach Resort", coords: [14.1076, 122.9821]},
+                {name: "Bayview Inn Mercedes", coords: [14.1047, 123.0048]}
+            ]
+        },
+        {
+            name: "Jose Panganiban",
+            key: "Jose Panganiban",
+            tag: "Coastal & Mining Heritage",
+            center: [14.2656, 122.6589],
+            resorts: [
+                {name: "Bulalacao Beach Resort", coords: [14.2925, 122.6458]},
+                {name: "Turayog Resort", coords: [14.2976, 122.6639]},
+                {name: "Jose Panganiban Beach Resort", coords: [14.2968, 122.6524]},
+                {name: "Port Mandaue Seaside Hotel", coords: [14.34, 122.67]},
+                {name: "Plaridel Coastal Inn", coords: [14.3, 122.63]},
+                {name: "Sta. Cruz Bay Resort", coords: [14.3072, 122.6535]},
+                {name: "Pambuhan Eco-Lodges", coords: [14.2994, 122.6527]},
+                {name: "Mambulao Bay View Hotel", coords: [14.3407, 122.6831]},
+                {name: "Sunrise Cove Inn", coords: [14.3136, 122.6528]},
+                {name: "Parola Resort", coords: [14.2949, 122.6425]}
+            ]
+        },
+        {
+            name: "Vinzons",
+            key: "Vinzons",
+            tag: "Historic Church & Coastal Sanctuary",
+            center: [14.1973, 122.8786],
+            resorts: [
+                {name: "Aguit-It Resort", coords: [14.165, 122.915]},
+                {name: "Burok-Busoc Resort", coords: [14.18, 122.93]},
+                {name: "Mangcamagong Resort", coords: [14.15, 122.9]},
+                {name: "Vinzons Heritage Seaside Inn", coords: [14.175, 122.925]},
+                {name: "Sambulawan Beach Haven", coords: [14.1694, 122.9144]},
+                {name: "Santo Domingo Eco-Resort", coords: [14.185, 122.935]},
+                {name: "Guinacutan Bay View Lodge", coords: [14.155, 122.905]},
+                {name: "Basiad Beach Resort", coords: [14.2032, 122.9512]},
+                {name: "Old Church View Inn", coords: [14.1671, 122.9116]},
+                {name: "Sabang Beach Resort", coords: [14.1885, 122.9385]},
+                {name: "Waling-Waling Eco-Village (Calaguas)", coords: [14.4709, 122.9345]},
+                {name: "Calaguas Paradise Resort", coords: [14.4744, 122.9392]},
+                {name: "I Love Calaguas Island Resort", coords: [14.4671, 122.9351]}
+            ]
+        },
+        {
+            name: "San Vicente",
+            key: "San Vicente",
+            tag: "Historic Spanish Trail Town",
+            center: [14.0736, 122.8645],
+            resorts: [
+                {name: "Mananap Falls Nature Resort", coords: [14.074, 122.882]},
+                {name: "San Vicente Heritage Lodge", coords: [14.08, 122.89]},
+                {name: "Old Spanish Trail Eco-Resort", coords: [14.07, 122.88]},
+                {name: "Poblacion Spring Resort", coords: [14.085, 122.895]},
+                {name: "Iraya River Lodge", coords: [14.0774, 122.8804]},
+                {name: "Angustia Nature Resort", coords: [14.065, 122.87]},
+                {name: "Cabanbanan Countryside Lodge", coords: [14.09, 122.875]},
+                {name: "Bantay Bisita Inn", coords: [14.0744, 122.8784]},
+                {name: "San Vicente Highland Retreat", coords: [14.0987, 122.8942]},
+                {name: "Pioneer Eco-Camp", coords: [14.06, 122.865]}
+            ]
+        },
+        {
+            name: "Talisay",
+            key: "Talisay",
+            tag: "Pineapple Capital Gateway",
+            center: [14.1441, 122.93],
+            resorts: [
+                {name: "Talisay Pineapple Resort", coords: [14.1351, 122.8951]},
+                {name: "San Jose Country Lodge", coords: [14.1378, 122.8961]},
+                {name: "Poblacion Garden Hotel", coords: [14.1324, 122.8952]},
+                {name: "Bulala Spring Resort", coords: [14.1259, 122.8903]},
+                {name: "Talisay Travellers Inn", coords: [14.1344, 122.8895]},
+                {name: "Acasia Nature Haven", coords: [14.1435, 122.9018]},
+                {name: "Golden Harvest Lodge", coords: [14.1287, 122.8901]},
+                {name: "Green Fields Eco-Resort", coords: [14.1427, 122.9074]},
+                {name: "Talisay Riverside Camp", coords: [14.1247, 122.8959]},
+                {name: "Sunrise Agro-Hotel", coords: [14.1498, 122.9097]}
+            ]
+        },
+        {
+            name: "San Lorenzo Ruiz",
+            key: "San Lorenzo Ruiz",
+            tag: "Agricultural Heartland",
+            center: [14.0155, 122.8353],
+            resorts: [
+                {name: "San Lorenzo Country Resort", coords: [14.0376, 122.8368]},
+                {name: "Malasugui River Lodge", coords: [14.0387, 122.8417]},
+                {name: "Poblacion Agro-Eco Inn", coords: [14.035, 122.8379]},
+                {name: "Farmville Nature Resort", coords: [14.0347, 122.8421]},
+                {name: "Daguit Highland Retreat", coords: [14.0225, 122.8147]},
+                {name: "Mabini Garden Hotel", coords: [14.0382, 122.8447]},
+                {name: "San Lorenzo Travellers Lodge", coords: [14.0322, 122.8385]},
+                {name: "Verdant Valley Resort", coords: [14.0436, 122.8497]},
+                {name: "Orchard Spring Lodge", coords: [14.0263, 122.8173]},
+                {name: "Matacong Nature Resort", coords: [14.0396, 122.8501]}
+            ]
+        },
+        {
+            name: "Basud",
+            key: "Basud",
+            tag: "Eco-Tourism & Wildlife Haven",
+            center: [13.9844, 122.9592],
+            resorts: [
+                {name: "Basud Watershed Eco-Resort", coords: [14.03, 122.96]},
+                {name: "Panineungan Hot Springs Lodge", coords: [14.045, 122.98]},
+                {name: "Taba-taba River Resort", coords: [14.02, 122.95]},
+                {name: "Basud Town Hotel", coords: [14.034, 122.967]},
+                {name: "Pineapple Valley Inn", coords: [14.05, 122.975]},
+                {name: "San Pascual Nature Lodge", coords: [14.015, 122.94]},
+                {name: "Langkakay Forest Resort", coords: [14.055, 122.99]},
+                {name: "Plaridel Countryside Lodge", coords: [14.025, 122.955]},
+                {name: "Bicol National Park Lodge", coords: [14.0374, 122.9654]},
+                {name: "Green Canopy Eco-Camp", coords: [14.06, 123.0]}
+            ]
+        },
+        {
+            name: "Santa Elena",
+            key: "Santa Elena",
+            tag: "Quezon Border & Eco-Forest Hub",
+            center: [14.1523, 122.3958],
+            resorts: [
+                {name: "Santa Elena Border Lodge", coords: [14.2203, 122.4238]},
+                {name: "Banao River Eco-Resort", coords: [14.2172, 122.423]},
+                {name: "Tabugon Rainforest Haven", coords: [14.2227, 122.4212]},
+                {name: "Mananao Country Inn", coords: [14.2185, 122.4194]},
+                {name: "Santa Elena Town Hotel", coords: [14.2246, 122.425]},
+                {name: "Pineapple Border Resort", coords: [14.2197, 122.4271]},
+                {name: "Pulong Guinto Nature Camp", coords: [14.2201, 122.4172]},
+                {name: "Tagcauayan View Lodge", coords: [14.1988, 122.45]},
+                {name: "San Vicente Forest Lodge", coords: [14.2201, 122.4172]},
+                {name: "Quezon-CamNorte Travellers Inn", coords: [14.2011, 122.4474]}
+            ]
+        },
+        {
+            name: "Capalonga",
+            key: "Capalonga",
+            tag: "Black Nazarene Shrine & Coastal Town",
+            center: [14.2769, 122.4843],
+            resorts: [
+                {name: "Capalonga Black Nazarene Inn", coords: [14.2823, 122.4135]},
+                {name: "Mantinloc Beach Resort", coords: [14.2859, 122.412]},
+                {name: "Ubongan Cove Lodge", coords: [14.2564, 122.3793]},
+                {name: "San Roque Seaside Resort", coords: [14.2856, 122.4147]},
+                {name: "Capalonga Town Hotel", coords: [14.2834, 122.409]},
+                {name: "Calabaca River Lodge", coords: [14.2524, 122.3797]},
+                {name: "Catioan Beach Haven", coords: [14.2763, 122.4116]},
+                {name: "Mactang Coastal Resort", coords: [14.2787, 122.4182]},
+                {name: "Blessed Pilgrim Lodge", coords: [14.256, 122.3824]}
+            ]
+        }
+    ];
+    // Places the web admin hid are dropped from the town lists too (admin.html > Places)
+    if (window.TT_ADMIN) municipalitiesData.forEach(t => { t.resorts = t.resorts.filter(r => !window.TT_ADMIN.isHidden(r.name)); });
+    let map;
+    let featuredMarkers = {};
+    let townPolygons = {};
+    let markerLayers = {};
+    let activePolygon = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const $ = id => document.getElementById(id);
+        const enc = encodeURIComponent;
+        map = L.map('map', { zoomControl: false }).setView([14.1139, 122.9441], 9);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            crossOrigin: true,          // lets sw.js keep viewed tiles so the map works offline
+            maxZoom: 19
+        }).addTo(map);
+        if (window.TTSettings) { TTSettings.addHomeMarker(map); document.addEventListener('tts:home', () => TTSettings.addHomeMarker(map)); }
+
+        const accordionContainer = $('townsAccordion');
+        const townUI = {};
+
+        // ---- Vector icons (the site uses no emoji) ----
+        const SV = (inner, cls, fill) => `<svg class="tt-ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="13" height="13" ${fill ? 'fill="currentColor" stroke="none"' : 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${inner}</svg>`;
+        const STAR_PATH = '<path d="M12 2.4l2.95 6.05 6.65.95-4.8 4.65 1.15 6.6L12 17.55 6.05 20.65l1.15-6.6L2.4 9.4l6.65-.95z"/>';
+        const ICON = {
+            nav: SV('<path d="M3 11.5L21 3l-8.5 18-2.3-7.2z"/>'),
+            star: SV(STAR_PATH, 'star', true),
+            arrow: SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+            pin: SV('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>')
+        };
+        const starBare = (px) => `<svg viewBox="0 0 24 24" width="${px}" height="${px}" fill="currentColor" aria-hidden="true">${STAR_PATH}</svg>`;
+
+        // ---- Add-to-featured: helpers shared by the resort pins and the featured list ----
+        const UF_KEY = (() => {            // featured spots are kept per signed-in account (same rule as scope.js)
+            let k = 'taratol_user_featured:guest';
+            try { k = 'taratol_user_featured:' + (localStorage.getItem('taratol_session') || 'guest'); const old = localStorage.getItem('taratol_user_featured');
+                  if (old !== null) { if (localStorage.getItem(k) === null) localStorage.setItem(k, old); localStorage.removeItem('taratol_user_featured'); } } catch (e) {}
+            return k;
+        })();
+        const loadUF = () => { try { const a = JSON.parse(localStorage.getItem(UF_KEY)); return Array.isArray(a) ? a.filter(x => x && x.name && isFinite(x.lat) && isFinite(x.lon)) : []; } catch (e) { return []; } };
+        const saveUF = () => { try { localStorage.setItem(UF_KEY, JSON.stringify(userFeatured)); } catch (e) {} };
+        let userFeatured = loadUF();                       // spots the visitor featured (kept in this browser)
+        const baseFeatured = Array.isArray(window.TT_FEATURED) ? window.TT_FEATURED : [];
+        const isUserFeatured = name => userFeatured.some(f => f.name === name);
+        const isFeatured = name => isUserFeatured(name) || baseFeatured.some(f => f.name === name);
+        const isTouch = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        const isWide = () => window.matchMedia('(min-width: 1024px)').matches;
+        const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        let toastTimer;
+        const toast = msg => { const t = $('ttToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400); };
+        
+        // ---- Towns drawer (open by default on wide screens, closed on phones) ----
+        const stage = $('navStage'), drawer = $('townsDrawer'), drawerBtn = $('drawerBtn');
+        const DRAWER_KEY = 'taratol_map_drawer';
+        function setDrawer(open, save) {
+            drawer.hidden = !open; drawerBtn.setAttribute('aria-expanded', String(open));
+            stage.classList.toggle('drawer-open', open);
+            if (save) { try { localStorage.setItem(DRAWER_KEY, open ? '1' : '0'); } catch (e) { /* ignore */ } }
+        }
+        drawerBtn.addEventListener('click', () => setDrawer(drawer.hidden, true));
+        let savedDrawer = null; try { savedDrawer = localStorage.getItem(DRAWER_KEY); } catch (e) { /* ignore */ }
+        setDrawer(isWide() && savedDrawer !== '0', false);
+        const closeDrawerOnPhone = () => { if (!isWide() && !drawer.hidden) setDrawer(false, false); };
+
+        const resortInfoHTML = (entry) => `
+            <div class="font-sans">
+                <b class="text-tealDark text-sm">${escH(entry.name)}</b><br>
+                <span class="text-xs text-gray-500">Municipality: ${escH(entry.townName)}</span><br>
+                <span class="text-[10px] text-turquoise font-bold uppercase tracking-wider">Approximate location</span>
+            </div>`;
+        // What a resort pin's popup shows: the prompt (desktop right-click), the choice (touch tap) or plain info (desktop click)
+        function resortPopup(entry) {
+            const feat = isFeatured(entry.name), mine = isUserFeatured(entry.name);
+            const btn = (act, cls, label) => `<button type="button" class="tt-btn ${cls}" data-tt-act="${act}" data-tt-kind="resort" data-tt-name="${escH(entry.name)}">${label}</button>`;
+            if (entry.mode === 'ask') {
+                return feat
+                    ? `<div class="tt-pop"><div class="tt-pop-q">${ICON.star}Already a spot</div><div class="tt-pop-sub">${escH(entry.name)}</div><div class="tt-pop-btns">${mine ? btn('remove', 'tt-btn-del', 'Remove from favorites') : ''}${btn('cancel', 'tt-btn-ghost', 'Close')}</div></div>`
+                    : `<div class="tt-pop"><div class="tt-pop-q">Add to favorite spots?</div><div class="tt-pop-sub">${escH(entry.name)} &bull; ${escH(entry.townName)}</div><div class="tt-pop-btns">${btn('add', 'tt-btn-feat', ICON.star + 'Add to favorites')}${btn('cancel', 'tt-btn-ghost', 'Cancel')}</div></div>`;
+            }
+            if (isTouch()) {
+                return `<div class="tt-pop">${resortInfoHTML(entry)}<div class="tt-pop-btns">${btn('navigate', 'tt-btn-nav', ICON.nav + 'Start Navigation')}${feat ? (mine ? btn('remove', 'tt-btn-del', 'Remove from favorites') : '<span class="featured-chip">' + starBare(10) + ' Featured</span>') : btn('add', 'tt-btn-feat', ICON.star + 'Add to favorites')}</div></div>`;
+            }
+            return `<div class="tt-pop">${resortInfoHTML(entry)}<div class="tt-pop-btns">${btn('navigate', 'tt-btn-nav', ICON.nav + 'Start Navigation')}</div></div>` + (feat ? '<div class="tt-hint">In Featured Spots</div>' : '');
+        }
+        // One delegated handler for every popup button (popup content is re-rendered, so per-button handlers would be lost)
+        document.addEventListener('click', ev => {
+            const b = ev.target.closest && ev.target.closest('[data-tt-act]');
+            if (!b) return;
+            let marker = null;
+            if (b.dataset.ttKind === 'star') marker = featuredMarkers[b.dataset.ttName];
+            else if (b.dataset.ttKind === 'found') marker = foundMarker;
+            else if (b.dataset.ttKind === 'lm') marker = lmMarkers[b.dataset.ttName];
+            else if (b.dataset.ttKind === 'adm') marker = adminPins[b.dataset.ttName];
+            else Object.values(markerLayers).forEach(list => list.forEach(r => { if (r.name === b.dataset.ttName) marker = r.marker; }));
+            if (!marker || !marker._tt) return;
+            ev.preventDefault(); ev.stopPropagation();
+            runAct(b.dataset.ttAct, marker);
+        }, true);
+        function runAct(act, marker) {
+            const t = marker._tt;
+            if (act === 'cancel') return marker.closePopup();
+            if (act === 'navigate') {
+                marker.closePopup();
+                startNav({ name: t.name, lat: t.coords[0], lon: t.coords[1], town: t.townKey || t.town || '', approx: !!t.approx });   // the guide opens right here on the map
+                return;
+            }
+            if (act === 'add') {
+                if (isFeatured(t.name)) { toast('Already listed'); return marker.closePopup(); }
+                userFeatured.push({ name: t.name, town: t.townKey, categories: ['Resort'], image: null, lat: t.coords[0], lon: t.coords[1], user: true });
+                saveUF(); marker.closePopup(); renderFeatured(); toast('Added to favorite spots'); return;
+            }
+            if (act === 'remove') {
+                userFeatured = userFeatured.filter(f => f.name !== t.name);
+                saveUF(); marker.closePopup(); renderFeatured(); toast('Removed from favorite spots');
+            }
+        }
+
+        municipalitiesData.forEach((town, index) => {
+            // 1. Draw Highly Accurate Town Boundary Polygon
+            const polygon = L.polygon(window.CN_BOUNDARIES[town.key], {
+                color: '#38C5C8',
+                weight: 2,
+                fillColor: '#38C5C8',
+                fillOpacity: 0.15,
+                smoothFactor: 1
+            }).addTo(map);
+
+            const tooltipHTML = `
+                <div class="text-center font-sans">
+                    <b class="text-tealDark text-sm">${town.name}</b><br>
+                    <span class="text-xs text-turquoise">${town.tag}</span>
+                </div>`;
+            polygon.bindPopup(tooltipHTML);
+            townPolygons[town.name] = polygon;
+
+            // 2. Add Unique Precise Resort Markers for this Town
+            markerLayers[town.name] = [];
+            town.resorts.forEach(resort => {
+                const rMarker = L.marker(resort.coords, {
+                    icon: L.divIcon({
+                        className: 'custom-resort-pin',
+                        html: `<svg class="w-5 h-5 text-[#FF9B50] drop-shadow-md" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`,
+                        iconSize: [20, 20],
+                        iconAnchor: [10, 20],
+                        popupAnchor: [0, -20]
+                    })
+                }).addTo(map);
+                const entry = { name: resort.name, marker: rMarker, townKey: town.key, townName: town.name, coords: resort.coords, mode: 'info' };
+                rMarker._tt = entry;
+                rMarker.bindPopup(() => resortPopup(entry));
+                rMarker.on('popupclose', () => { entry.mode = 'info'; });
+                // Desktop: right-click shows the "Add to favorite spots?" prompt
+                rMarker.on('contextmenu', ev => {
+                    if (ev.originalEvent) { L.DomEvent.preventDefault(ev.originalEvent); L.DomEvent.stopPropagation(ev.originalEvent); }
+                    if (isTouch()) return;
+                    entry.mode = 'ask';
+                    if (rMarker.isPopupOpen()) rMarker.getPopup().update(); else rMarker.openPopup();
+                });
+                markerLayers[town.name].push(entry);
+            });
+
+            // 3. Build Expandable UI Accordion
+            const townDiv = document.createElement('div');
+            townDiv.className = "bg-cardSurface rounded-[16px] shadow-sm border border-gray-100 overflow-hidden transition-all";
+
+            const headerBtn = document.createElement('div');
+            headerBtn.className = "p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50";
+            headerBtn.innerHTML = `
+                <div>
+                    <h3 class="font-serif text-base font-bold text-tealDark flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-tealDark text-white text-xs flex items-center justify-center">${index + 1}</span>
+                        ${town.name}
+                    </h3>
+                    <p class="text-turquoise text-xs font-semibold mt-1">${town.tag}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="flex items-center gap-1 text-[11px] bg-turquoise/10 text-turquoise font-bold px-3 py-1.5 rounded-full hover:bg-turquoise/25 boundary-btn" data-town="${town.name}">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zm-7.518-.267A8.25 8.25 0 1120.25 10.5M8.288 14.212A5.25 5.25 0 1117.25 10.5" /></svg>
+                        Highlight
+                    </button>
+                    <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-200 arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </div>
+            `;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = "px-4 pb-4 pt-1 hidden border-t border-gray-100 bg-dashboardBg/50";
+
+            let resortsListHTML = '<p class="text-[11px] font-bold text-textMuted mb-3 uppercase tracking-wider mt-2">Resorts & Hotels (approximate, tap to zoom):</p><ul class="space-y-2 pl-1">';
+            town.resorts.forEach(resort => {
+                resortsListHTML += `
+                    <li class="text-xs text-gray-700 hover:text-tealDark cursor-pointer font-medium flex items-start gap-2 resort-item transition-colors" data-town="${town.name}" data-resort="${resort.name}">
+                        <svg class="w-4 h-4 text-turquoise shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+                        <span class="border-b border-dashed border-gray-300 hover:border-turquoise">${resort.name}</span>
+                    </li>`;
+            });
+            resortsListHTML += '</ul>';
+            contentDiv.innerHTML = resortsListHTML;
+
+            townDiv.appendChild(headerBtn);
+            townDiv.appendChild(contentDiv);
+            accordionContainer.appendChild(townDiv);
+            townUI[town.key] = { name: town.name, headerBtn, contentDiv };
+
+            // Toggle Expand / Collapse
+            headerBtn.addEventListener('click', (e) => {
+                if (e.target.closest('.boundary-btn')) return;
+                const isHidden = contentDiv.classList.contains('hidden');
+                contentDiv.classList.toggle('hidden', !isHidden);
+                headerBtn.querySelector('.arrow').style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+                if (isHidden) highlightTown(town.name);
+            });
+
+            // Highlight Boundary Button
+            headerBtn.querySelector('.boundary-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                highlightTown(town.name);
+                closeDrawerOnPhone();
+            });
+        });
+
+
+        // ---- Featured spots: gold star markers on the map + a "Featured Spots" group at the top of the drawer ----
+        // Built from the preset spots plus any the visitor added; renderFeatured() rebuilds everything after an add/remove.
+        let featured = [];
+        const imgOf = f => f.image ? (/^data:image\//.test(f.image) ? f.image : 'img/' + f.image + '.jpg') : 'img/camarines_norte_map.png';
+        const detailHref = f => 'detail.html#spot=' + enc(f.name) + '&town=' + enc(f.town);
+        const starIcon = L.divIcon({ className: 'featured-pin', html: '<span class="fp-ring"></span><span class="fp-star">' + starBare(18) + '</span>', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -20] });
+        const featItem = f => `
+            <li class="featured-item flex items-center gap-3 cursor-pointer rounded-xl p-2 bg-white/60 hover:bg-white/90" data-name="${escH(f.name)}" data-town="${escH(f.town)}" role="button" tabindex="0">
+                <img src="${escH(imgOf(f))}" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0">
+                <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-bold text-tealDark truncate">${escH(f.name)}</span>
+                    <span class="block text-[11px] text-gray-500 truncate">${escH(f.town)} &bull; ${escH((f.categories || []).join(', '))}</span>
+                </span>
+                <span class="featured-chip shrink-0">${starBare(10)} Featured</span>
+            </li>`;
+        let featGroup = null, featOpen = true;
+
+        function renderFeatured() {
+            // clear the previous render
+            Object.values(featuredMarkers).forEach(m => map.removeLayer(m));
+            featuredMarkers = {};
+            if (featGroup) { featGroup.remove(); featGroup = null; }
+            Object.values(townUI).forEach(ui => { const ul = ui.contentDiv.querySelector('.town-featured'); if (ul) ul.remove(); const c = ui.headerBtn.querySelector('h3 .featured-chip'); if (c) c.remove(); });
+
+            featured = baseFeatured.slice();
+
+            featured.forEach(f => {
+                const m = L.marker([f.lat, f.lon], { icon: starIcon, zIndexOffset: 1000, title: f.name + ' (Featured)', keyboard: true }).addTo(map);
+                m._tt = { name: f.name, coords: [f.lat, f.lon], town: f.town };
+                m.bindPopup(() => `
+                    <div class="font-sans" style="min-width:190px">
+                        <img src="${escH(imgOf(f))}" alt="" style="width:100%;height:84px;object-fit:cover;border-radius:10px;margin-bottom:6px">
+                        <span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a4b00;background:#FFE08A;border-radius:9999px;padding:2px 8px">${starBare(10)} FEATURED</span><br>
+                        <b class="text-tealDark text-sm">${escH(f.name)}</b><br>
+                        <span class="text-xs text-gray-500">${escH(f.town)} &bull; ${escH((f.categories || []).join(', '))}</span>
+                        <div class="tt-pop-btns"><button type="button" class="tt-btn tt-btn-nav" data-tt-act="navigate" data-tt-kind="star" data-tt-name="${escH(f.name)}">${ICON.nav}Start Navigation</button>${f.user ? `<button type="button" class="tt-btn tt-btn-del" data-tt-act="remove" data-tt-kind="star" data-tt-name="${escH(f.name)}">Remove from favorites</button>` : ''}</div>
+                        ${f.user ? '' : `<a href="${detailHref(f)}" class="tt-link">Read its history ${ICON.arrow}</a>`}
+                    </div>`);
+                m.bindTooltip(f.name, { direction: 'top', offset: [0, -16] });
+                featuredMarkers[f.name] = m;
+            });
+
+            if (featured.length) {
+                const fDiv = document.createElement('div');
+                featGroup = fDiv;
+                fDiv.className = 'featured-group rounded-[16px] shadow-sm overflow-hidden';
+                fDiv.innerHTML = `
+                    <div class="featured-head p-4 flex justify-between items-center cursor-pointer" role="button" tabindex="0" aria-expanded="${featOpen}">
+                        <div>
+                            <h3 class="font-serif text-base font-bold text-tealDark flex items-center gap-2"><span class="featured-star">${starBare(14)}</span> Featured Spots</h3>
+                            <p class="text-xs font-semibold mt-1" style="color:#8a4b00">${featured.length} must-visit place${featured.length > 1 ? 's' : ''} &bull; tap to find on the map</p>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform duration-200 arrow" style="transform:rotate(${featOpen ? 180 : 0}deg)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    </div>
+                    <ul class="featured-body px-3 pb-3 pt-1 space-y-2${featOpen ? '' : ' hidden'}">${featured.map(featItem).join('')}</ul>`;
+                accordionContainer.prepend(fDiv);
+                const fHead = fDiv.querySelector('.featured-head'), fBody = fDiv.querySelector('.featured-body');
+                const toggleF = () => { featOpen = fBody.classList.toggle('hidden') === false; fHead.setAttribute('aria-expanded', featOpen); fHead.querySelector('.arrow').style.transform = featOpen ? 'rotate(180deg)' : 'rotate(0deg)'; };
+                fHead.addEventListener('click', toggleF);
+                fHead.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleF(); } });
+
+                // Also list each featured spot first inside its own town's dropdown
+                featured.forEach(f => {
+                    const ui = townUI[f.town]; if (!ui) return;
+                    let ul = ui.contentDiv.querySelector('.town-featured');
+                    if (!ul) {
+                        ul = document.createElement('ul'); ul.className = 'town-featured space-y-2 mt-2 mb-3';
+                        ui.contentDiv.insertBefore(ul, ui.contentDiv.firstChild);
+                        const chip = document.createElement('span'); chip.className = 'featured-chip ml-2 align-middle'; chip.dataset.count = '0';
+                        ui.headerBtn.querySelector('h3').appendChild(chip);
+                    }
+                    ul.insertAdjacentHTML('beforeend', featItem(f));
+                    const chip = ui.headerBtn.querySelector('h3 .featured-chip'); chip.dataset.count = String(+chip.dataset.count + 1); chip.innerHTML = starBare(10) + ' ' + chip.dataset.count;
+                });
+            }
+        }
+        renderFeatured();
+
+
+        // ---- Terminals, malls and places to eat: a drawer group, plus map pins once the real spot is found online ----
+        const LM_ICON = {
+            Port: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14"/><path d="M8 11h8"/><path d="M5 14c0 3.5 3 7 7 7s7-3.5 7-7"/>',
+            Terminal: '<path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 12h16"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/>',
+            Restaurant: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 1.5-3 4-3 7h3v11"/>',
+            Mall: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+            School: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M12 4v2"/>',
+            College: '<path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.2 2 5 2s5-1 5-2v-4.5"/><path d="M21 10v5"/>'
+        };
+        const lmSvg = (kind, px) => '<svg viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LM_ICON[kind] || LM_ICON.Mall) + '</svg>';
+        const lmPlaces = () => (window.TT_EXTRA || []).filter(p => p.pin);
+        const lmMarkers = {};
+        const LM_GROUPS = [
+            { title: 'Terminals, Ports &amp; Food', icon: 'Terminal', kinds: ['Terminal', 'Port', 'Restaurant', 'Mall'], open: true },
+            { title: 'Schools (K-12)', icon: 'School', kinds: ['School'], open: false },
+            { title: 'Colleges &amp; Universities', icon: 'College', kinds: ['College'], open: false }
+        ];
+        function renderLandmarkGroup() {
+            let slot = 1;
+            LM_GROUPS.forEach(g => {
+                const ps = lmPlaces().filter(p => g.kinds.includes(p.kind)); if (!ps.length) return;
+                const div = document.createElement('div');
+                div.className = 'lm-group rounded-[16px] shadow-sm overflow-hidden';
+                div.innerHTML = `<div class="lm-head p-4 flex justify-between items-center cursor-pointer" role="button" tabindex="0" aria-expanded="${g.open}"><div><h3 class="font-serif text-base font-bold text-tealDark flex items-center gap-2"><span class="lm-badge">${lmSvg(g.icon, 14)}</span> ${g.title}</h3><p class="text-xs font-semibold mt-1" style="color:#0e5f68">${ps.length} places &bull; tap to find on the map</p></div><svg class="w-5 h-5 text-gray-500 transform transition-transform duration-200 arrow" style="transform:rotate(${g.open ? 180 : 0}deg)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></div>
+                <ul class="lm-body px-3 pb-3 pt-1 space-y-2${g.open ? '' : ' hidden'}">${ps.map((p, i) => `<li class="lm-item" role="button" tabindex="0" data-i="${i}"><span class="lm-ico ${escH(p.kind.toLowerCase())}">${lmSvg(p.kind, 16)}</span><span class="min-w-0 flex-1"><span class="block text-sm font-bold text-tealDark truncate">${escH(p.name)}</span><span class="block text-[11px] text-gray-500 truncate">${escH(p.town)} &bull; ${escH(p.kind)}</span></span></li>`).join('')}</ul>`;
+                const head = div.querySelector('.lm-head'), body = div.querySelector('.lm-body');
+                const tog = () => { const open = body.classList.toggle('hidden') === false; head.setAttribute('aria-expanded', open); head.querySelector('.arrow').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)'; };
+                head.addEventListener('click', tog); head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+                const go = e => { const li = e.target.closest('.lm-item'); if (li && (e.type === 'click' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(ps[+li.dataset.i]); } };
+                body.addEventListener('click', go); body.addEventListener('keydown', go);
+                accordionContainer.insertBefore(div, accordionContainer.children[slot++] || null);
+            });
+        }
+        async function placeLandmarks() {
+            for (const p of lmPlaces()) {
+                let q = p; try { if (typeof window.TT_refine === 'function') q = await window.TT_refine(p); } catch (e) { /* keep the anchor */ }
+                if (!(q.refined || !q.approx) || lmMarkers[p.name]) continue;                         // a pin is drawn only where the real place was found
+                const m = L.marker([q.lat, q.lon], { icon: L.divIcon({ className: 'mp-lm-pin', html: '<span class="mp-lm ' + p.kind.toLowerCase() + '">' + lmSvg(p.kind, 16) + '</span>', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16] }), title: p.name, keyboard: true }).addTo(map);
+                m._tt = { name: p.name, coords: [q.lat, q.lon], town: p.town, townKey: p.town };
+                m.bindPopup(() => `<div class="tt-pop"><div class="tt-pop-q">${escH(p.name)}</div><div class="tt-pop-sub">${escH(p.town)} &bull; ${escH(tagText(p))}</div><div class="tt-pop-btns"><button type="button" class="tt-btn tt-btn-nav" data-tt-act="navigate" data-tt-kind="lm" data-tt-name="${escH(p.name)}">${ICON.nav}Start Navigation</button></div></div>`);
+                lmMarkers[p.name] = m;
+            }
+        }
+
+        // Legend
+        const legend = L.control({ position: 'bottomleft' });
+        legend.onAdd = () => { const d = L.DomUtil.create('div', 'map-legend'); d.innerHTML = '<span><i class="lg-star">' + starBare(10) + '</i> Featured spot</span><span><i class="lg-pin"></i> Resort / hotel</span>'; return d; };
+        legend.addTo(map);
+
+        // Start zoomed to the whole province, featured islands included
+        const allBounds = L.featureGroup(Object.values(townPolygons)).getBounds();
+        featured.forEach(f => allBounds.extend([f.lat, f.lon]));
+        map.fitBounds(allBounds, { padding: [24, 24] });
+
+        const townNameOf = key => { const t = municipalitiesData.find(x => x.key === key || x.name === key); return t ? t.name : null; };
+        window.focusFeatured = function (name, townName) {
+            const m = featuredMarkers[name]; if (!m) return false;
+            const ui = townUI[townName]; if (ui) highlightTown(ui.name);
+            map.flyTo(m.getLatLng(), 13, { duration: 1 });
+            map.once('moveend', () => m.openPopup());
+            return true;
+        };
+
+        // =====================================================================
+        //  Search: featured spots, resort pins, town centers and the extra places list (churches, rivers, hospitals...)
+        // =====================================================================
+        let foundMarker = null;
+        // Only verified, real places are on the map: the visitor can no longer add their own pins.
+        try { Object.keys(localStorage).filter(k => k.indexOf('taratol_my_places') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+        const foundIcon = L.divIcon({ className: 'mp-found-pin', html: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg>', iconSize: [34, 34], iconAnchor: [17, 33], popupAnchor: [0, -30] });
+        const tagText = p => ((p.tags && p.tags.length) ? p.tags.join(', ') : p.kind) + (p.approx ? ' (approx. location)' : '');
+        let combined = []; if (window.TTAllPlaces) { const load = () => window.TTAllPlaces().then(l => { combined = l; }).catch(() => {}); load(); window.addEventListener("taratol-site-updated", load); }
+        function searchIndex() {
+            const seen = new Set(), out = [];
+            const add = p => { const k = String(p.name || '').toLowerCase(); if (!k || !isFinite(p.lat) || !isFinite(p.lon) || seen.has(k)) return; seen.add(k); out.push(p); };
+            featured.forEach(f => add({ name: f.name, town: f.town, kind: 'Featured', tags: (f.categories || []).filter(c => c === 'Beach' || c === 'River'), lat: f.lat, lon: f.lon, featured: true }));
+            (window.TT_PLACES || []).concat(window.TT_EXTRA || []).forEach(add);
+            municipalitiesData.forEach(t => t.resorts.forEach(r => add({ name: r.name, town: t.key, kind: 'Resort', lat: r.coords[0], lon: r.coords[1] })));
+            combined.forEach(p => add({ name: p.name, town: p.town, kind: p.isSpot ? 'Spot' : p.kind, tags: p.tags || [], lat: p.lat != null ? +p.lat : +p.townLat, lon: p.lon != null ? +p.lon : +p.townLon }));
+            return out;
+        }
+        const input = $('mapSearch'), list = $('mapResults'), clearBtn = $('mapSearchClear');
+        let shown = [], active = -1;
+        function score(p, q) {
+            const n = p.name.toLowerCase();
+            if (n === q) return 0; if (n.startsWith(q)) return 1; if (n.split(/[\s,()-]+/).some(w => w.startsWith(q))) return 2; if (n.includes(q)) return 3;
+            if ((p.town + ' ' + p.kind + ' ' + tagText(p)).toLowerCase().includes(q)) return 4;
+            return -1;
+        }
+        function drawResults() {
+            const q = input.value.trim().toLowerCase();
+            clearBtn.hidden = !input.value;
+            const all = searchIndex();
+            if (q) shown = all.map(p => [score(p, q), p]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || a[1].name.localeCompare(b[1].name)).slice(0, 8).map(x => x[1]);
+            else shown = all.filter(p => p.featured).concat(all.filter(p => p.kind === 'Town center')).slice(0, 8);
+            active = -1;
+            list.innerHTML = shown.length ? shown.map((p, i) => `<li role="option" id="mpr${i}" class="mp-res" data-i="${i}" aria-selected="false">
+                    <span class="mp-res-ico${p.featured ? ' feat' : ''}">${p.featured ? starBare(13) : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>'}</span>
+                    <span class="mp-res-txt"><span class="mp-res-name">${escH(p.name)}</span><span class="mp-res-sub">${escH(p.town)} &bull; ${escH(tagText(p))}</span></span></li>`).join('')
+                : '<li class="mp-res-empty" role="presentation">No place matches that. Try another name.</li>';
+            list.hidden = false; input.setAttribute('aria-expanded', 'true');
+        }
+        function closeResults() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; }
+        function setActive(i) {
+            if (!shown.length) return;
+            active = (i + shown.length) % shown.length;
+            list.querySelectorAll('.mp-res').forEach((el, k) => { el.classList.toggle('active', k === active); el.setAttribute('aria-selected', String(k === active)); });
+            const el = $('mpr' + active); if (el) { input.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); }
+        }
+        input.addEventListener('input', drawResults);
+        input.addEventListener('focus', drawResults);
+        input.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) drawResults(); setActive(active + 1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+            else if (e.key === 'Enter') { e.preventDefault(); const p = shown[active >= 0 ? active : 0]; if (p) pick(p); }
+            else if (e.key === 'Escape') { closeResults(); input.blur(); }
+        });
+        list.addEventListener('mousedown', e => e.preventDefault());               // keep the focus in the box while choosing
+        list.addEventListener('click', e => { const li = e.target.closest('.mp-res'); if (li) pick(shown[+li.dataset.i]); });
+        clearBtn.addEventListener('click', () => { input.value = ''; clearFound(); drawResults(); input.focus(); });
+        document.addEventListener('click', e => { if (!e.target.closest('#mapSearchBox')) closeResults(); });
+
+        function clearFound() { if (foundMarker) { map.removeLayer(foundMarker); foundMarker = null; } }
+        // Drop a pin with the Start Navigation button for a place that has no pin of its own (town centers, churches, rivers...)
+        function showFound(p, zoom) {
+            clearFound();
+            const m = L.marker([p.lat, p.lon], { icon: foundIcon, zIndexOffset: 1100, title: p.name, keyboard: true }).addTo(map);
+            m._tt = { name: p.name, coords: [+p.lat, +p.lon], town: p.town || '', townKey: p.town || '', approx: !!p.approx };
+            m.bindPopup(() => `<div class="tt-pop"><div class="tt-pop-q">${escH(p.name)}</div><div class="tt-pop-sub">${escH(p.town || '')}${p.town ? ' &bull; ' : ''}${escH(p.kind ? tagText(p) : 'Selected place')}</div><div class="tt-pop-btns"><button type="button" class="tt-btn tt-btn-nav" data-tt-act="navigate" data-tt-kind="found" data-tt-name="${escH(p.name)}">${ICON.nav}Start Navigation</button></div></div>`);
+            foundMarker = m;
+            map.flyTo([p.lat, p.lon], zoom || 14, { duration: .9 });
+            map.once('moveend', () => m.openPopup());
+        }
+        // Pick a search result: go to its own pin if it has one, otherwise drop a pin for it
+        function pick(p) {
+            input.value = p.name; clearBtn.hidden = false; closeResults(); input.blur();
+            closeDrawerOnPhone();
+            if (p.featured && featuredMarkers[p.name]) { clearFound(); focusFeatured(p.name, p.town); return; }
+            if (lmMarkers[p.name]) { clearFound(); map.flyTo(lmMarkers[p.name].getLatLng(), 16, { duration: .9 }); map.once('moveend', () => lmMarkers[p.name].openPopup()); return; }
+            let hit = null;
+            Object.values(markerLayers).forEach(l => l.forEach(r => { if (r.name === p.name) hit = r; }));
+            if (hit) {
+                clearFound(); highlightTown(hit.townName);
+                map.flyTo(hit.marker.getLatLng(), 15, { duration: .9 });
+                map.once('moveend', () => hit.marker.openPopup());
+                return;
+            }
+            if (adminPins[p.name]) { clearFound(); map.flyTo(adminPins[p.name].getLatLng(), 16, { duration: .9 }); map.once('moveend', () => adminPins[p.name].openPopup()); return; }
+            if (p.kind === 'Town center' && townNameOf(p.town)) { clearFound(); highlightTown(townNameOf(p.town)); return; }
+            showFound(p, 14);
+        }
+
+        // =====================================================================
+        //  Navigation: the turn-by-turn guide (nav-guide.js) now runs on this same map
+        // =====================================================================
+        async function startNav(p) {
+            if (p.approx && typeof window.TT_refine === 'function') { try { p = await window.TT_refine(p); } catch (e) { /* keep the town pin */ } }   // real building if it can be found
+            map.closePopup();
+            if (!window.TTNav) { toast('The guide is still loading. Try again in a moment.'); return; }
+            closeDrawerOnPhone();
+            document.body.classList.add('is-navigating');
+            try { history.replaceState(null, '', '#spot=' + enc(p.name) + '&lat=' + p.lat + '&lon=' + p.lon + '&town=' + enc(p.town || '') + '&nav=1'); } catch (e) { /* hash only */ }
+            window.TTNav.start(map, { name: p.name, lat: +p.lat, lon: +p.lon, town: p.town });
+            setTimeout(() => map.invalidateSize(), 150);
+        }
+        // Tara (voice or typed) switches the destination here, without a page reload, so the map and guide keep running
+        window.TT_mapGo = async p => {
+            await startNav(p);
+            if (window.__ttMicNav) {                                    // asked by the mic: tuck the chat away so the route is visible (Tara keeps talking)
+                window.__ttMicNav = false;
+                const cp = document.getElementById('chatPanel');
+                if (cp && !cp.classList.contains('hidden') && typeof window.toggleChat === 'function') window.toggleChat();
+            }
+        };
+        document.addEventListener('ttnav:stop', () => {          // Stop in the guide: back to the plain map
+            document.body.classList.remove('is-navigating');
+            try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+            setTimeout(() => map.invalidateSize(), 150);
+        });
+        window.addEventListener('resize', () => map.invalidateSize());
+
+        // ---- Leaving while the guide is running: a page change would stop it, so ask first ----
+        const navActive = () => document.body.classList.contains('is-navigating');
+        let leaving = false, pendingUrl = null;
+        const ln = $('leaveNav');
+        window.addEventListener('beforeunload', e => { if (navActive() && !leaving) { e.preventDefault(); e.returnValue = ''; } });   // refresh, close, back, typed address
+        document.addEventListener('click', e => {
+            if (!navActive() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            const a = e.target.closest && e.target.closest('a[href]');
+            if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+            const u = new URL(a.getAttribute('href'), location.href);
+            if (u.origin !== location.origin || u.pathname === location.pathname) return;                // same page (hash links) keeps going
+            e.preventDefault(); e.stopPropagation();
+            pendingUrl = u.href; ln.hidden = false; $('lnStay').focus();
+        }, true);
+        const stay = () => { ln.hidden = true; pendingUrl = null; };
+        $('lnStay').addEventListener('click', stay);
+        $('lnLeave').addEventListener('click', () => { leaving = true; const url = pendingUrl; ln.hidden = true; if (url) location.href = url; });
+        ln.addEventListener('mousedown', e => { if (e.target === ln) stay(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ln.hidden) stay(); });
+
+        // =====================================================================
+        //  Links into this page:  map.html#spot=NAME&lat=..&lon=..&town=..        show the place on the map
+        //                         map.html#spot=NAME&lat=..&lon=..&town=..&nav=1   show it and start the guide
+        //                         map.html#Labo                                    open a town
+        // =====================================================================
+        function openFromLink() {
+            const qp = new URLSearchParams(location.search.slice(1) || location.hash.slice(1));
+            const spot = qp.get('spot'), lat = parseFloat(qp.get('lat')), lon = parseFloat(qp.get('lon'));
+            const hasPt = isFinite(lat) && isFinite(lon);
+            if (qp.get('nav') === '1' && hasPt) {
+                const go = () => startNav({ name: spot || 'Selected place', lat, lon, town: qp.get('town') || '' });
+                if (window.TTNav) go(); else window.addEventListener('load', go);       // nav-guide.js is loaded at the end of the page
+                return true;
+            }
+            if (spot && featuredMarkers[spot]) { const f = featured.find(x => x.name === spot); focusFeatured(f.name, f.town); return true; }
+            if (hasPt) { showFound({ name: spot || 'Selected place', town: qp.get('town') || '', lat, lon }, 14); return true; }
+            const wanted = decodeURIComponent(location.hash.slice(1));
+            const tn = wanted && townNameOf(wanted);
+            if (tn) { highlightTown(tn); return true; }
+            return false;
+        }
+        // ---- Pins for what the admin added (Places and Spots). The built-in map data does not know about them, so they never had a pin. ----
+        const adminPins = {};
+        function adminPinList() {
+            let c = {}; try { c = JSON.parse(localStorage.getItem('taratol_admin_catalog')) || {}; } catch (e) { c = {}; }
+            const sp = c.spots && typeof c.spots === 'object' ? c.spots : {}, hid = new Set([].concat(Array.isArray(c.hidden) ? c.hidden : [], Array.isArray(sp.hidden) ? sp.hidden : []).map(n => String(n).toLowerCase()));
+            const ed = c.edits && typeof c.edits === 'object' ? c.edits : {}, out = [];
+            (Array.isArray(c.added) ? c.added : []).forEach(p => { if (p && p.name) out.push(Object.assign({ kind: 'Place' }, p, ed[p.name] || {})); });
+            (Array.isArray(sp.added) ? sp.added : []).forEach(s => { if (s && s.name) out.push({ name: s.name, town: townNameOf(s.town) || s.town || '', kind: 'Tourist spot', tags: s.categories || [], lat: s.lat, lon: s.lon, spot: true }); });
+            return out.filter(p => !hid.has(String(p.name).toLowerCase()) && p.lat != null && p.lon != null && p.lat !== '' && p.lon !== '' && isFinite(+p.lat) && isFinite(+p.lon));
+        }
+        function renderAdminPins() {
+            Object.keys(adminPins).forEach(k => { map.removeLayer(adminPins[k]); delete adminPins[k]; });
+            const taken = name => featuredMarkers[name] || lmMarkers[name] || Object.values(markerLayers).some(l => l.some(r => r.name === name));
+            adminPinList().forEach(p => {
+                if (taken(p.name) || adminPins[p.name]) return;
+                const lat = +p.lat, lon = +p.lon, tags = (p.tags && p.tags.length ? p.tags : [p.kind]).join(', ');
+                const m = L.marker([lat, lon], { icon: L.divIcon({ className: 'mp-admin-pin' + (p.spot ? ' spot' : ''), html: '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16] }), title: p.name, keyboard: true, zIndexOffset: 500 }).addTo(map);
+                m._tt = { name: p.name, coords: [lat, lon], town: p.town || '', townKey: p.town || '' };
+                m.bindPopup(() => `<div class="tt-pop"><div class="tt-pop-q">${escH(p.name)}</div><div class="tt-pop-sub">${escH(p.town || '')}${p.town ? ' &bull; ' : ''}${escH(tags)}</div><div class="tt-pop-btns"><button type="button" class="tt-btn tt-btn-nav" data-tt-act="navigate" data-tt-kind="adm" data-tt-name="${escH(p.name)}">${ICON.nav}Start Navigation</button></div>${p.spot && p.town ? `<a href="detail.html#spot=${enc(p.name)}&town=${enc(p.town)}" class="tt-link">See details ${ICON.arrow}</a>` : ''}</div>`);
+                m.bindTooltip(p.name, { direction: 'top', offset: [0, -14] });
+                adminPins[p.name] = m;
+            });
+        }
+        window.addEventListener('taratol-site-updated', () => { try { renderAdminPins(); } catch (e) { /* the map keeps working without them */ } });
+        renderLandmarkGroup(); placeLandmarks(); renderAdminPins();
+        openFromLink();
+        window.addEventListener('hashchange', openFromLink);
+
+        // Featured / resort rows in the drawer
+        const onFeatured = (e) => {
+            const li = e.target.closest('.featured-item');
+            if (li && (e.type === 'click' || e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault(); clearFound(); focusFeatured(li.dataset.name, li.dataset.town);
+                closeDrawerOnPhone();
+            }
+        };
+        document.addEventListener('click', onFeatured); document.addEventListener('keydown', onFeatured);
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.resort-item')) {
+                const li = e.target.closest('.resort-item');
+                const townName = li.getAttribute('data-town');
+                const resortName = li.getAttribute('data-resort');
+
+                highlightTown(townName);
+
+                const resortObj = markerLayers[townName].find(r => r.name === resortName);
+                if (resortObj) {
+                    clearFound();
+                    map.setView(resortObj.marker.getLatLng(), 15, {animate: true, duration: 1});
+                    setTimeout(() => resortObj.marker.openPopup(), 1000);
+                }
+                closeDrawerOnPhone();
+            }
+        });
+    });
+
+    function highlightTown(townName) {
+        if (activePolygon) {
+            activePolygon.setStyle({ color: '#38C5C8', fillColor: '#38C5C8', fillOpacity: 0.15, weight: 2 });
+        }
+        const poly = townPolygons[townName];
+        if (poly) {
+            poly.setStyle({ color: '#FF9B50', fillColor: '#FF9B50', fillOpacity: 0.25, weight: 3 });
+            activePolygon = poly;
+            map.fitBounds(poly.getBounds(), { padding: [20, 20], maxZoom: 11, animate: true });
+            poly.openPopup();
+        }
+    }
+</script>
+<script src="fare-engine.js"></script>
+<script src="nav-guide.js"></script>
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

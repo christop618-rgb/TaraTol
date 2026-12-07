@@ -1,0 +1,451 @@
+/* ==========================================================================
+   TaraTol glass theme: blurred lighthouse background + semi glassmorphism UI.
+   Loaded only by index.html (landing) and dashboard.html. Add class
+   "glass-page" to <body> to opt a page in. Plain CSS, so no Tailwind rebuild.
+   ========================================================================== */
+
+:root {
+  --g-light:        linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.68));
+  --g-light-solid:  rgba(255,255,255,.78);
+  --g-tint:         rgba(255,255,255,.52);
+  --g-dark:         rgba(6,59,70,.50);
+  --g-teal:         linear-gradient(135deg, rgba(40,170,180,.78), rgba(10,120,138,.62));
+  --g-border:       rgba(255,255,255,.50);
+  --g-blur:         blur(18px) saturate(150%);
+  --g-shadow:       0 8px 32px rgba(4,40,52,.28), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+/* Browsers without backdrop-filter, or users who asked for less transparency: more opaque glass */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --g-light: rgba(245,250,252,.92); --g-light-solid: rgba(245,250,252,.92); --g-dark: rgba(6,59,70,.92); --g-teal: rgba(10,120,138,.95); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --g-light: rgba(245,250,252,.95); --g-light-solid: rgba(245,250,252,.95); --g-dark: rgba(6,59,70,.95); --g-teal: rgba(10,120,138,.97); --g-blur: none; }
+}
+
+/* ---------- Blurred photo background ---------- */
+html { background: #063B46; }
+body.glass-page { background: transparent; }
+body.glass-page::before {            /* the photo, blurred */
+  content: ""; position: fixed; inset: -6%; z-index: -2; pointer-events: none;
+  background: url("img/lighthouse-bg.jpg") center / cover no-repeat;
+  filter: blur(12px) saturate(1.15);
+  transform: translateZ(0);
+}
+body.glass-page::after {             /* teal scrim so text stays readable on the bright sky */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6,59,70,.50) 0%, rgba(6,59,70,.68) 100%);
+}
+
+/* ---------- Panels / cards ---------- */
+.glass-page .bg-cardSurface,
+.glass-page .bg-white,
+.glass-page #chatPanel {
+  background: var(--g-light);
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  border-color: var(--g-border);
+  box-shadow: var(--g-shadow);
+}
+.glass-page .bg-cardSurface .bg-dashboardBg,
+.glass-page .bg-dashboardBg {          /* rows, tracks and chips sitting inside cards */
+  background: var(--g-tint);
+}
+.glass-page .border-gray-100,
+.glass-page .border-gray-200,
+.glass-page .border-amber-100 { border-color: var(--g-border); }
+
+/* Dark glass: header, pills, chat header */
+.glass-page .bg-tealDark {
+  background: var(--g-dark);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 24px rgba(0,0,0,.18);
+}
+.glass-page .bg-amber-50 { background: rgba(255,248,230,.62); }
+
+/* ---------- Buttons and bars (turquoise glass) ---------- */
+.glass-page .bg-turquoise {
+  background: var(--g-teal);
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 22px rgba(4,50,60,.35);
+  text-shadow: 0 1px 2px rgba(0,40,50,.35);
+}
+.glass-page .bg-turquoise:hover { background: linear-gradient(135deg, rgba(55,190,200,.85), rgba(14,135,152,.7)); }
+.glass-page #progressFill {            /* progress bar fill: lighter glass, no big shadow */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.glass-page .bg-cardSurface .flex-1.bg-dashboardBg {   /* progress bar track */
+  box-shadow: inset 0 1px 3px rgba(4,40,52,.25); border: 1px solid rgba(255,255,255,.35);
+}
+
+/* ---------- Search field ---------- */
+.glass-page .glass-search {
+  background: rgba(255,255,255,.62);
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 16px rgba(4,40,52,.18);
+}
+.glass-page .glass-search input::placeholder { color: #475569; }
+
+/* ---------- Text legibility on the photo ---------- */
+.glass-page h2 { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.glass-page .text-turquoise { color: #0a7f8c; }
+.glass-page .text-textMuted { color: #3b4a5e; }
+.glass-page .glass-link { color: #d9fbfc; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+
+/* ---------- Featured spot cards ---------- */
+.glass-page .glass-spot { border: 1px solid rgba(255,255,255,.5); box-shadow: 0 8px 24px rgba(4,40,52,.3); }
+.glass-page .glass-caption {
+  margin: 8px; border-radius: 12px; background-image: none;
+  background: rgba(6,40,50,.32);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.35); text-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+
+/* ---------- Side navigation (dashboard) ---------- */
+.glass-page #sideNav {
+  background: var(--g-dark);
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  border-right: 1px solid rgba(255,255,255,.22);
+}
+@media (min-width: 768px) {
+  .glass-page #sideNav { border: 1px solid rgba(255,255,255,.25); box-shadow: 0 12px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.25); }
+}
+.glass-page #sideNav .nav-item:hover { background: rgba(255,255,255,.14); }
+.glass-page #sideNav .nav-item.active { background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.glass-page #sideNav .nav-plus {
+  background: var(--g-teal); color: #fff; border: 1px solid rgba(255,255,255,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+/* ---------- Ask Tara chat ---------- */
+.glass-page #chatPanel { background: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.46)); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
+.glass-page #chatPanel .bg-cardSurface { background: rgba(255,255,255,.62); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 2px 8px rgba(4,40,52,.12); }
+.glass-page #chatInput { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.7); }
+.glass-page #chatInput::placeholder { color: #475569; }
+
+/* ---------- Landing page (index.html) ---------- */
+.glass-page .landing-card {
+  flex: none; margin-top: auto; margin-bottom: auto; padding: 36px 24px 32px; border-radius: 32px;
+  background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.4);
+  box-shadow: 0 20px 60px rgba(2,30,40,.4), inset 0 1px 0 rgba(255,255,255,.5);
+}
+@media (prefers-reduced-transparency: reduce) { .glass-page .landing-card { background: rgba(6,59,70,.9); } }
+.glass-page .landing-card h1 { text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+.glass-page .landing-card p { text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.glass-page .landing-foot {
+  display: inline-block; padding: 6px 14px; border-radius: 999px; opacity: 1; color: rgba(255,255,255,.92);
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); text-shadow: 0 1px 4px rgba(0,0,0,.4);
+}
+
+
+/* ==========================================================================
+   Extra coverage for every other page (map, diary, photos, search, detail,
+   awards, transparencies) + login
+   ========================================================================== */
+
+/* headings that sit directly on the photo */
+.glass-page h2, .glass-page h2.text-textMuted { color: #fff; }
+/* teal subtitle text inside the dark glass header must stay light */
+.glass-page .bg-tealDark .text-turquoise { color: #7ee6e8; }
+
+/* tinted chips, tiles, placeholders */
+.glass-page .bg-orange-50, .glass-page .bg-blue-50, .glass-page .bg-green-50,
+.glass-page .bg-gray-100, .glass-page .bg-gray-200, .glass-page .bg-dashboardBg\/50 { background: var(--g-tint); }
+.glass-page .border-orange-100, .glass-page .border-blue-100, .glass-page .border-green-100,
+.glass-page .border-orange-200 { border-color: var(--g-border); }
+.glass-page .glass-stat {                       /* awards summary tiles */
+  background: var(--g-light); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  box-shadow: var(--g-shadow);
+}
+.glass-page .bg-badgeBg {                       /* wallet Connect button */
+  background: rgba(255,245,233,.62); border-color: rgba(255,255,255,.65);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.glass-page .hover\:bg-gray-50:hover, .glass-page .hover\:bg-gray-100:hover { background: rgba(255,255,255,.35); }
+
+/* map page: the scroll area is transparent so the photo shows between the town cards */
+.glass-page .overflow-y-auto.bg-dashboardBg { background: transparent; }
+.glass-page #map { border: 1px solid var(--g-border); box-shadow: 0 8px 32px rgba(4,40,52,.3); }
+
+/* detail page */
+.glass-page .bg-white\/90, .glass-page .bg-white\/10 {
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(4,40,52,.25);
+}
+.glass-page p.text-gray-700 {                  /* long About / Culture text gets its own glass card */
+  background: var(--g-light); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-border); box-shadow: var(--g-shadow);
+  color: #1e293b; padding: 14px 16px; border-radius: 16px;
+}
+
+/* photos page: empty-state text and album actions sit on the photo */
+.glass-page [class*="col-span-full"] { color: #f1f5f9; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.glass-page #albumDelete { color: #ffc2c2; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+
+/* modals (diary entry, new album) */
+.glass-page .bg-black\/50 { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.glass-page .bg-black\/50 .bg-white { background: rgba(255,255,255,.80); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); }
+
+/* text fields on light pages (zero specificity so .field, #chatInput etc. still win) */
+.glass-page :where(input:not([type=file]):not([type=hidden]):not([type=checkbox]):not([type=radio]):not(.bg-transparent), textarea, select) {
+  background-color: rgba(255,255,255,.55);
+}
+.glass-page :where(input, textarea)::placeholder { color: #475569; }
+
+/* ---------- Draggable Tara button + Ask Tara AI button ---------- */
+.glass-page .tara-fab { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; transition: transform .15s ease, box-shadow .15s ease; }
+.glass-page .tara-fab:active, .glass-page .tara-fab.dragging { cursor: grabbing; }
+.glass-page .tara-fab.dragging { transform: scale(1.1); transition: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 34px rgba(4,50,60,.5); }
+.glass-page .ask-tara-btn { display: inline-flex; width: auto; cursor: pointer; }
+.glass-page .ask-tara-btn:active { transform: scale(.97); }
+
+/* ---------- Login (dark glass) ---------- */
+.glass-dark.glass-page .glass-login-panel {
+  background: rgba(10,16,24,.42);
+  -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+  border-left: 1px solid rgba(255,255,255,.18);
+}
+.glass-page .field {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.30); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+.glass-page .field::placeholder { color: rgba(255,255,255,.62); }
+.glass-page .field:focus { background: rgba(255,255,255,.18); border-color: #7ee6e8; }
+.glass-dark.glass-page .text-turquoise { color: #7ee6e8; }
+.glass-dark.glass-page .text-gray-400, .glass-dark.glass-page .text-gray-500 { color: #cbd5e1; }
+.glass-page .text-tealDark.bg-turquoise { text-shadow: none; }
+.glass-dark.glass-page .border-turquoise {
+  background: rgba(56,197,200,.12); border-color: rgba(126,230,232,.7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.glass-page .glass-avatar {
+  background: linear-gradient(135deg, rgba(56,197,200,.82), rgba(246,211,101,.78));
+  border: 2px solid rgba(255,255,255,.55);
+  box-shadow: 0 14px 44px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.glass-page .ring-1 { box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 16px 40px rgba(0,0,0,.4); }
+
+/* login: "Use another profile" is a dark-glass chip, not the light one used on the detail page */
+.glass-dark.glass-page .bg-white\/10 {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+/* =====================================================================================================
+   v4: bright buttons (never darkened, not even on hover) + hover feedback on every interactive element
+   ===================================================================================================== */
+.glass-page .bg-turquoise {
+  background: linear-gradient(135deg, #6AF0F2 0%, #33D2D8 100%);
+  color: #06424D; text-shadow: none;
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 8px 22px rgba(51,210,216,.40);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.glass-page .bg-turquoise:hover { background: linear-gradient(135deg, #92F7F8 0%, #52E2E7 100%); }
+.glass-page .bg-turquoise:disabled { opacity: .6; }
+/* outline / chip buttons on the dark log-in panel: light glass instead of dark glass */
+.glass-dark.glass-page .border-turquoise {
+  background: rgba(126,230,232,.22); border-color: rgba(167,243,245,.95); color: #CFFBFC;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.glass-dark.glass-page .border-turquoise:hover { background: rgba(126,230,232,.40); color: #fff; }
+.glass-dark.glass-page .bg-white\/10 {
+  background: rgba(255,255,255,.26); border: 1px solid rgba(255,255,255,.5); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+.glass-dark.glass-page .bg-white\/10:hover { background: rgba(255,255,255,.40); }
+.glass-dark.glass-page .border-red-400 {
+  background: rgba(252,165,165,.22); border-color: #fca5a5; color: #ffd6d6;
+}
+.glass-dark.glass-page .border-red-400:hover { background: rgba(252,165,165,.38); color: #fff; }
+
+/* ---- hover / press feedback (only on devices that can hover, so touch screens never get a "stuck" hover) ---- */
+.glass-page a, .glass-page button, .glass-page select, .glass-page input, .glass-page label,
+.glass-page [onclick], .glass-page .cursor-pointer, .glass-page #sideNav .nav-item svg {
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, background .18s ease, background-color .18s ease,
+              border-color .18s ease, color .18s ease, opacity .18s ease;
+}
+@media (hover: hover) {
+  /* buttons and button-like links: lift + get brighter */
+  .glass-page button:not(:disabled):not(.tara-fab):not(.new-fab):hover,
+  .glass-page a.rounded-full:hover, .glass-page a.rounded-xl:hover, .glass-page a[class*="rounded-["][class*="px-"]:hover {
+    transform: translateY(-2px); filter: brightness(1.1) saturate(1.08);
+    box-shadow: 0 10px 24px rgba(51,210,216,.35), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  /* floating bubble */
+  .glass-page .tara-fab:not(.dragging):hover, .glass-page .new-fab:not(.tucked):hover { transform: scale(1.1); filter: brightness(1.1); }
+  /* cards / tiles: lift */
+  .glass-page a.block:hover, .glass-page a.flex:not(.rounded-full):not(.nav-item):not(.nav-logo):hover, .glass-page a.glass-spot:hover,
+  .glass-page [onclick]:not(button):not(input):hover, .glass-page .cursor-pointer:not(button):not(input):hover, .glass-page .resort-item:hover {
+    transform: translateY(-3px); filter: brightness(1.07); box-shadow: 0 14px 30px rgba(4,50,60,.28);
+  }
+  /* sidebar */
+  .glass-page #sideNav .nav-item:hover { background: rgba(255,255,255,.26); transform: translateX(2px); }
+  .glass-page #sideNav .nav-item:hover svg { transform: scale(1.15); }
+  .glass-page #sideNav .nav-logo:hover { filter: brightness(1.12); transform: scale(1.03); }
+  /* plain text links and fields */
+  .glass-page a:not([class*="rounded"]):not(.nav-item):not(.nav-logo):not(.block):not(.flex):hover { text-decoration: underline; filter: brightness(1.15); }
+  .glass-page .field:hover, .glass-page input:not([type=checkbox]):hover, .glass-page select:hover, .glass-page textarea:hover {
+    border-color: #7ee6e8; background-color: rgba(255,255,255,.2);
+  }
+  .glass-page label:hover { filter: brightness(1.15); }
+}
+.glass-page button:not(:disabled):active, .glass-page a.rounded-full:active { transform: scale(.96); filter: brightness(1.05); }
+.glass-page .field:focus, .glass-page input:focus, .glass-page select:focus { box-shadow: 0 0 0 3px rgba(126,230,232,.35); }
+@media (prefers-reduced-motion: reduce) { .glass-page * { transition: none !important; } }
+/* no dark pills / "+" tile either */
+.glass-page .bg-tealDark.rounded-full { background: linear-gradient(135deg, #6AF0F2, #33D2D8); color: #06424D; }
+.glass-page #sideNav .nav-plus { background: linear-gradient(135deg, #6AF0F2, #33D2D8); color: #06424D; border-color: rgba(255,255,255,.75); }
+@media (hover: hover) { .glass-page #sideNav .nav-item:hover .nav-plus { background: linear-gradient(135deg, #92F7F8, #52E2E7); transform: scale(1.12); } }
+
+/* ---------- Layout fix: sidebar docked to the left edge, footer joined to it ----------
+   The sidebar is one flat glass slab (no floating gap, no rounded corners) and the footer uses the very same
+   glass colour and blur, so where they meet there is no seam. The footer starts exactly at the sidebar's right edge
+   because the page's left padding equals the sidebar width. */
+@media (min-width: 768px) {
+  body.glass-page.has-nav { padding-left: 236px; }
+  body.glass-page #sideNav {
+    left: 0; top: 0; bottom: 0; width: 236px; border-radius: 0; border: 0;
+    border-right: 1px solid rgba(255,255,255,.22); box-shadow: none;
+  }
+}
+
+
+/* ==========================================================================
+   v18: "Add Album" glass tile + one consistent glass look for every remaining panel
+   (all selectors are prefixed .glass-page so they beat the stylesheets that load before/after this one)
+   ========================================================================== */
+
+/* ---------- Add Album tile: frosted glass, no dashed outline ---------- */
+.glass-page .glass-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: #0a7f8c; cursor: pointer; border: 1px solid var(--g-border);
+  background: var(--g-light);
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  box-shadow: var(--g-shadow);
+}
+.glass-page .glass-tile .glass-tile-plus {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  font-size: 28px; line-height: 1; font-weight: 500; color: #06424D;
+  background: linear-gradient(135deg, rgba(106,240,242,.85), rgba(51,210,216,.7));
+  border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 16px rgba(51,210,216,.35);
+}
+.glass-page .glass-tile span:last-child { font-size: 13px; text-shadow: none; }
+@media (hover: hover) { .glass-page .glass-tile:hover { background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.5)); } }
+
+/* ---------- Settings pop-up (Home address / Tara's voice) ---------- */
+.glass-page .tts-ov { background: rgba(4,30,40,.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.glass-page .tts-card {
+  background: var(--g-light); color: #0f2a30; border: 1px solid var(--g-border);
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); box-shadow: var(--g-shadow), 0 20px 50px rgba(0,0,0,.35);
+}
+.glass-page .tts-sec { border-top-color: rgba(255,255,255,.55); }
+.glass-page .tts-note { color: #334155; }
+.glass-page .tts-in, .glass-page .tts-opt, .glass-page .tts-res button {
+  background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7); color: #0f2a30;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+}
+.glass-page .tts-opt.on { background: rgba(106,240,242,.35); border-color: rgba(255,255,255,.95); }
+.glass-page .tts-btn {
+  background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75); color: #0f2a30;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.glass-page .tts-btn.pri { background: linear-gradient(135deg, #6AF0F2, #33D2D8); color: #06424D; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 16px rgba(51,210,216,.35); }
+.glass-page .tts-lock { background: rgba(255,244,222,.6); border-color: rgba(255,255,255,.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* ---------- Map pop-ups, zoom buttons, toast, featured rows ---------- */
+.glass-page .leaflet-popup-content-wrapper, .glass-page .leaflet-popup-tip {
+  background: var(--g-light-solid); border: 1px solid var(--g-border);
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); box-shadow: var(--g-shadow);
+}
+.glass-page .leaflet-bar { border: 1px solid var(--g-border); box-shadow: var(--g-shadow); overflow: hidden; border-radius: 12px; }
+.glass-page .leaflet-bar a, .glass-page .leaflet-bar a:hover {
+  background: rgba(255,255,255,.55); border-bottom-color: rgba(255,255,255,.6);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.glass-page .tt-btn-ghost { background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); }
+.glass-page .tt-btn-del { background: rgba(254,202,202,.6); border: 1px solid rgba(255,255,255,.8); }
+.glass-page .tt-btn-nav { background: linear-gradient(135deg, #6AF0F2, #33D2D8); color: #06424D; }
+.glass-page #ttToast { background: var(--g-dark); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
+.glass-page .bg-white\/60, .glass-page .bg-white\/15 {
+  background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.glass-page .featured-item { background: rgba(255,255,255,.5); }
+
+/* ---------- Navigation guide (Start Navigation) + destination picker ---------- */
+.glass-page .ng-panel, .glass-page .nav-picker {
+  background: var(--g-light); border: 1px solid var(--g-border);
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); box-shadow: var(--g-shadow);
+}
+.glass-page .ng-step { background: rgba(224,250,250,.55); }
+.glass-page .ng-step.warn { background: rgba(255,240,214,.62); }
+.glass-page .ng-step.ok { background: rgba(222,247,228,.6); }
+.glass-page .ng-safety { background: rgba(255,247,224,.6); border-color: rgba(255,255,255,.7); }
+.glass-page .ng-chip, .glass-page .ng-btn, .glass-page .ng-btn.voice {
+  background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.glass-page .ng-chip.good { background: rgba(214,246,222,.62); }
+.glass-page .ng-chip.warn { background: rgba(255,238,206,.65); }
+.glass-page .ng-btn.voice.on { background: rgba(106,240,242,.4); }
+.glass-page .ng-btn.stop { background: rgba(254,202,202,.6); }
+.glass-page .nav-search { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.75); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.glass-page .nav-item-btn { background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.55); }
+.glass-page .nav-item-btn:hover { background: rgba(106,240,242,.35); }
+
+/* Browsers without backdrop-filter: keep these panels readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-page .tts-card, .glass-page .ng-panel, .glass-page .nav-picker, .glass-page .glass-tile { background: rgba(245,250,252,.94); }
+}
+
+/* ---------- Search bars: 35% shorter on desktop (65% of the width they have on phones/tablets) ---------- */
+@media (min-width: 1024px) {
+  .glass-page .glass-search { width: 65%; }                 /* Home search, Search page */
+}
+
+/* Small loading spinner (buttons while something is being saved) */
+.tt-spin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.45); border-top-color: #fff; animation: ttSpin .7s linear infinite; flex-shrink: 0; }
+.tt-spin[hidden] { display: none; }
+.tt-spin.dark { border-color: rgba(6,59,70,.25); border-top-color: #0e7c86; }
+@keyframes ttSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tt-spin { animation-duration: 1.6s; } }
+
+/* Featured Spots empty-state: readable on the photo background */
+#featuredList > p {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(8, 28, 48, .55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #fff;
+  opacity: 1;
+  font-size: 13px;
+  line-height: 1.45;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+
+/* ---------- Readability (contrast) fixes ----------
+   Small teal / grey text inside the glass cards was only about 2.5 to 4:1 against the light-blue glass. Darker shades keep the look and
+   reach 4.5:1 or better. Buttons and headings on dark panels keep their own colours. */
+.glass-page :is(.bg-cardSurface, .bg-white, .glass-stat, .glass-tile, .fl-card, .fx-card) .text-turquoise,
+.glass-page :is(.bg-cardSurface, .bg-white, .glass-stat, .glass-tile, .fl-card, .fx-card) #progressPct { color: #05535f; }
+.glass-page :is(.bg-cardSurface, .bg-white, .glass-stat, .glass-tile, .fl-card, .fx-card) .text-textMuted { color: #334155; }
+.glass-page :is(.bg-cardSurface, .bg-white, .glass-stat, .glass-tile, .fl-card, .fx-card) .text-gray-600 { color: #374151; }
+.glass-page .nf-empty, .glass-page .nf-empty a { color: #1f2937; }
+
+.glass-page .glass-tile span, .glass-page .glass-tile .text-turquoise { color: #05535f; }
+.glass-page .text-gray-500, .glass-page .text-gray-600, .glass-page small.text-gray-500 { color: #374151; }
+.glass-page .text-textMuted { color: #334155; }
+
+/* bigger tap area for small text links, without moving anything on the page */
+.glass-page :is(.hf-more, a.glass-link.text-xs, #lForgot, #rBack, .nf-empty a) { display: inline-block; padding: 10px 8px; margin: -10px -8px; }

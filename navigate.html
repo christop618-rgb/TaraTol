@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Map & Navigation</title>
+<script>
+// Old link: this page moved. The part after # (the place to show) is passed on.
+location.replace('map.html' + location.hash + (/[#&]lat=/.test(location.hash) && !/[#&]nav=/.test(location.hash) ? '&nav=1' : ''));
+</script>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body><p><a href="map.html">Continue</a></p><script defer src="supabase.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

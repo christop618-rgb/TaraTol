@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  .grad { background: linear-gradient(90deg, #38C5C8, #7be0c3 55%, #f6d365); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .field { background: #2a2a2d; border: 1px solid rgba(255,255,255,.14); }
+  .field:focus { outline: none; border-color: #38C5C8; }
+  /* the page eases in after the landing page fades out */
+  @keyframes ttIn { from { opacity: 0; transform: translateY(10px); } }
+  main { animation: ttIn .5s ease backwards; }
+  @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+  /* short phones: tighter spacing so Create account stays near the first screen */
+  @media (max-height: 720px) {
+    .glass-login-panel { padding-top: 16px !important; padding-bottom: 16px !important; }
+    .glass-login-panel .lg\:hidden { margin-bottom: 12px !important; }
+    .glass-login-panel .login-foot { margin-top: 16px !important; }
+    #vLogin, #vSignup { gap: 8px !important; }
+    #vLogin h2, #vSignup h2 { margin-bottom: 2px !important; }
+    #vSignup .field, #vLogin .field { height: 44px !important; }
+    #vSignup #sSubmit, #vLogin #lSubmit { height: 42px !important; }
+  }
+  /* vector icons inside the username and password fields */
+  #lUser, #sUser { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important; }
+  #lPass, #sPass, #sPass2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") !important; }
+  #sEmail { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E"); }
+  #lUser, #sUser, #sEmail, #lPass, #sPass, #sPass2 { background-repeat: no-repeat !important; background-position: 14px center !important; background-size: 20px 20px !important; padding-left: 44px !important; }
+  /* back to the landing page */
+  .back-btn { position: absolute; top: 16px; left: 16px; z-index: 5; display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px 8px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .2s ease, transform .2s ease; }
+  .back-btn:hover { background: rgba(56,197,200,.35); }
+  .back-btn:active { transform: scale(.96); }
+  @media (max-width: 1023px) { .glass-login-panel { padding-top: 64px !important; } }
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body class="glass-page glass-dark bg-[#0b0e13] text-white font-sans flex flex-col min-h-[100dvh]">
+<main class="flex-1 flex">
+
+  <!-- Left: brand panel (desktop only) -->
+  <section class="hidden lg:flex lg:w-[560px] lg:shrink-0 flex-col items-center justify-center px-10 py-10">
+    <div class="flex items-center gap-3 mb-8"><svg viewBox="0 0 48 48" class="w-14 h-14 shrink-0" aria-hidden="true">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38C5C8"/><stop offset="1" stop-color="#f6d365"/></linearGradient></defs>
+      <rect width="48" height="48" rx="12" fill="url(#lg1)"/>
+      <path d="M24 11c-5.5 0-9.5 4.2-9.5 9.4 0 6.8 9.5 16.6 9.5 16.6s9.5-9.8 9.5-16.6C33.5 15.2 29.5 11 24 11z" fill="#063B46"/><circle cx="24" cy="20.5" r="3.6" fill="#fff"/>
+    </svg><span class="text-3xl font-semibold">TaraTol</span></div>
+    <h1 class="text-4xl font-medium text-center leading-[1.5]">Discover Camarines Norte<br>with your <span class="grad">travel companion</span>.</h1>
+    <div id="imgRoll" class="relative mt-14 w-[340px] h-[260px]" aria-hidden="true">
+      <img src="img/mercedes.jpg" alt="" class="roll-img">
+      <img src="img/calaguas.jpg" alt="" class="roll-img">
+      <img src="img/capalonga.jpg" alt="" class="roll-img">
+    </div>
+  </section>
+
+  <div class="hidden lg:block w-px bg-white/15"></div>
+
+  <!-- Right: sign-in panel -->
+  <section class="glass-login-panel relative w-full lg:w-auto lg:flex-1 min-w-0 bg-[#1c1c1e] flex flex-col items-center justify-center px-6 py-10">
+    <a id="backBtn" href="index.html" class="back-btn" aria-label="Back to the landing page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></a>
+    <div class="lg:hidden flex items-center gap-3 mb-8">
+      <svg viewBox="0 0 48 48" class="w-12 h-12" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38C5C8"/><stop offset="1" stop-color="#f6d365"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#lg2)"/><path d="M24 11c-5.5 0-9.5 4.2-9.5 9.4 0 6.8 9.5 16.6 9.5 16.6s9.5-9.8 9.5-16.6C33.5 15.2 29.5 11 24 11z" fill="#063B46"/><circle cx="24" cy="20.5" r="3.6" fill="#fff"/></svg>
+      <span class="text-2xl font-semibold">TaraTol</span>
+    </div>
+
+    <div class="w-full max-w-[420px]">
+      <!-- Log in -->
+      <form id="vLogin" class="hidden flex flex-col gap-3" novalidate>
+        <h2 class="text-2xl font-semibold mb-3">Log in to TaraTol</h2>
+        <p id="lNote" role="status" class="hidden text-turquoise text-sm"></p>
+        <input id="lUser" class="field h-12 rounded-xl px-4 text-sm" placeholder="Username or email" aria-label="Username or email" autocomplete="username" autocapitalize="none">
+        <input id="lPass" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Password" aria-label="Password" autocomplete="current-password">
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 text-gray-300 cursor-pointer select-none"><input id="lRemember" type="checkbox" class="w-4 h-4 accent-[#38C5C8]"> Remember me</label>
+          <a id="lForgot" href="recover.html" class="text-turquoise hover:underline">Forgot password?</a>
+        </div>
+        <p id="lErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="lSubmit" data-no-result class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Log in</button>
+        <button id="btnNew2" type="button" class="h-11 rounded-full border border-turquoise text-turquoise font-semibold hover:bg-turquoise/10">Create new account</button>
+      </form>
+
+      <!-- Sign up -->
+      <form id="vSignup" class="hidden flex flex-col gap-3" novalidate>
+        <h2 class="text-2xl font-semibold mb-3">Create your account</h2>
+        <input id="sUser" class="field h-12 rounded-xl px-4 text-sm" placeholder="Username (3-20 letters, numbers, . or _)" aria-label="Username" autocomplete="username" autocapitalize="none">
+        <input id="sEmail" type="email" class="field h-12 rounded-xl px-4 text-sm" placeholder="Email address" aria-label="Email address" autocomplete="email" inputmode="email" autocapitalize="none">
+        <input id="sPass" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Password (at least 8 characters)" aria-label="Password" autocomplete="new-password">
+        <input id="sPass2" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Confirm password" aria-label="Confirm password" autocomplete="new-password">
+        <div class="mt-1">
+          <label for="sQ" class="text-sm font-semibold text-gray-200">Recovery question</label>
+          <p class="text-xs text-gray-400 mt-0.5 mb-2">If you forget your password, answering this gets you back into your account.</p>
+          <select id="sQ" class="field h-12 rounded-xl px-3 text-sm w-full" aria-label="Recovery question"></select>
+        </div>
+        <input id="sA" class="field h-12 rounded-xl px-4 text-sm" placeholder="Your answer (not case sensitive)" aria-label="Answer to your recovery question" autocomplete="off" autocapitalize="none">
+        <label class="flex items-start gap-3 text-sm text-gray-300 cursor-pointer mt-1">
+          <input id="sTerms" type="checkbox" class="mt-0.5 shrink-0" style="width:20px;height:20px;accent-color:#38C5C8">
+          <span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener" class="text-turquoise underline font-semibold">Terms and Conditions</a>, including how my data is used.</span>
+        </label>
+        <p id="sErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="sSubmit" data-no-result class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Create account</button>
+        <button id="btnToLogin" type="button" class="text-sm text-gray-400 hover:text-white mt-1">Already have an account? Log in</button>
+      </form>
+
+      <!-- Check your email -->
+      <div id="vCheck" class="hidden flex flex-col gap-3 items-center text-center">
+        <svg viewBox="0 0 24 24" class="w-14 h-14 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <h2 class="text-2xl font-semibold">Check your email</h2>
+        <p id="cMsg" class="text-sm text-gray-300"></p>
+        <button id="cBack" type="button" class="w-full h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110 mt-2">Back to log in</button>
+        <button id="cResend" type="button" class="w-full h-11 rounded-full border border-turquoise text-turquoise font-semibold hover:bg-turquoise/10">Resend email</button>
+        <p id="cNote" role="status" class="text-sm min-h-[1.25rem] text-gray-300"></p>
+      </div>
+
+    </div>
+
+    <p class="login-foot mt-10 text-sm text-gray-400">TaraTol &bull; Camarines Norte</p>
+  </section>
+</main>
+
+<script src="auth.js"></script>
+<script src="supabase.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const { K, QUESTIONS, RESERVED, users, saveUsers, norm, newSalt, hashPw, hashAnswer, lock } = window.TTAuth;
+  const views = ['vLogin', 'vSignup', 'vCheck'];
+  const show = id => { views.forEach(v => $(v).classList.toggle('hidden', v !== id)); ['lErr', 'sErr', 'cNote'].forEach(e => $(e).textContent = ''); };
+  let leaving = false;
+  const finish = async (name, created) => {   // a success card first, then the dashboard
+    leaving = true; localStorage.setItem(K.session, name); localStorage.setItem(K.last, name);
+    await TTDialog.done((created ? 'Welcome to TaraTol, ' : 'Welcome back, ') + name + '! Taking you to your dashboard\u2026', { title: created ? 'Account created' : 'Login successful', auto: 1700 });
+    location.href = 'dashboard.html';
+  };
+  // Button shows a spinner while the password is checked (kept ~0.45 s so it is visible even though hashing is fast)
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const busy = (btn, label) => { const html = btn.innerHTML; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><span class="tt-spin dark" role="status"></span>' + label + '</span>'; return () => { btn.innerHTML = html; btn.disabled = false; btn.removeAttribute('aria-busy'); }; };
+
+  // "Remember me": remembers the USERNAME on this device (the password is never stored by this site).
+  const remembered = localStorage.getItem(K.remember) || '';
+  if (remembered) { $('lUser').value = remembered; $('lRemember').checked = true; }
+  show('vLogin');
+  setTimeout(() => ($('lUser').value ? $('lPass') : $('lUser')).focus(), 0);
+
+  $('sQ').innerHTML = QUESTIONS.map(q => '<option value="' + q + '">' + q + '</option>').join('');
+  $('btnNew2').onclick = () => show('vSignup');
+  ['sTerms', 'sA', 'sQ'].forEach(id => $(id).addEventListener('input', () => { $('sErr').textContent = ''; }));   // the red hint goes away once you fix it
+  $('btnToLogin').onclick = () => show('vLogin');
+  $('cBack').onclick = () => show('vLogin');
+
+  // Back from the link in the confirmation email (Supabase adds #access_token=...&type=signup, or #error=... if it expired)
+  if (window.TTSupa) {
+    const h = TTSupa.fromHash();
+    if (h.type === 'signup' && h.access_token) {
+      $('lNote').textContent = '\u2713 Email confirmed. Your account is ready. Log in to continue.'; $('lNote').classList.remove('hidden');
+      const pend = Object.keys(users()).filter(x => users()[x].pending); if (pend.length === 1) { $('lUser').value = pend[0]; setTimeout(() => $('lPass').focus(), 50); }
+      setTimeout(() => TTDialog.done('Your email address is confirmed and your TaraTol account is ready.' + (pend.length === 1 ? '\n\nYour username is \u201c' + pend[0] + '\u201d. Enter your password to log in.' : '\n\nLog in with your username and password to start exploring Camarines Norte.'), { title: 'Email confirmed', ok: 'Log in', auto: 0 }), 250);
+    }
+    else if (h.error_code || h.error) { $('lErr').textContent = h.error_code === 'otp_expired' ? 'That email link has expired. Log in to get a new one, or create the account again.' : 'That email link did not work. Try logging in.'; }
+    if (h.access_token || h.error_code || h.error) history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  // "Check your email" screen after sign-up (the account only works after the link in the email is opened)
+  let checkEmail = '', cooldown = 0;
+  const showCheck = email => { checkEmail = email; $('cMsg').innerHTML = 'We sent a confirmation link to <b class="text-white"></b>.<br><br>1. Open that email and tap <b class="text-white">Confirm my email</b>.<br>2. You will come back to this page.<br>3. Log in with your username and password.'; $('cMsg').querySelector('b').textContent = email; show('vCheck'); };
+  $('cResend').onclick = async () => {
+    if (cooldown > 0 || !checkEmail) return;
+    $('cNote').textContent = 'Sending\u2026';
+    const ok = await TTSupa.resend(checkEmail);
+    $('cNote').textContent = ok ? 'Sent again. Check your inbox.' : 'Could not send. Try again in a minute.';
+    cooldown = 60; $('cResend').disabled = true;
+    const t = setInterval(() => { cooldown--; $('cResend').textContent = cooldown > 0 ? 'Resend email (' + cooldown + 's)' : 'Resend email'; if (cooldown <= 0) { clearInterval(t); $('cResend').disabled = false; } }, 1000);
+  };
+
+  $('vLogin').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('lSubmit'), stop = busy(btn, 'Logging in\u2026');
+    try {
+      await wait(450);
+      const input = norm($('lUser').value), pw = $('lPass').value, isEmail = input.includes('@');
+      if (!input || !pw) { $('lErr').textContent = 'Enter your username (or email) and password.'; return; }
+      const local = users();
+      let name = isEmail ? (Object.keys(local).find(n => (local[n].email || '') === input) || '') : input;   // an email only works on a device that knows it, or via the server
+      let u = name ? local[name] : undefined;
+      const isAdmin = !!u && u.role === 'admin';   // admin accounts share the admin page's 5-tries lock-out
+      if (isAdmin && lock.left(name)) { $('lErr').textContent = lock.msg(lock.left(name)); return; }
+      let good = !!u && !u.pending && await hashPw(pw, u.salt) === u.hash, why = '', viaServer = false;   // 'pending' = email not confirmed yet, so only the server can say yes
+      // not on this device, wrong password here, or not confirmed yet: ask the server (needs the email)
+      if (!good && !isAdmin && window.TTSupa) {
+        const email = isEmail ? input : ((u && u.email) || '');
+        const byName = !email && !isEmail && /^[a-z0-9._]{3,20}$/.test(input);   // new device / cleared data: the server finds the account by username
+        if (email || byName) {
+          const r = byName ? await TTSupa.loginByUsername(input, pw) : await TTSupa.login(email, pw);
+          if (r.ok) {
+            name = r.username || name;
+            if (name) { let mail = email; if (!mail && r.token) { const me = await TTSupa.user(r.token).catch(() => null); mail = (me && me.email) || ((all0 => all0[name] && all0[name].email)(users())) || ''; }   // a username login does not return the email, so read it with the new session
+              const all = users(), salt = newSalt(); all[name] = Object.assign({ created: new Date().toISOString() }, all[name], { salt, hash: await hashPw(pw, salt), email: mail, sb: 1 }, r.memberNo ? { no: r.memberNo, joined: r.joined } : {}, r.del !== undefined ? { del: r.del } : {}); delete all[name].pending; viaServer = true; TTSupa.saveSession(name, r); saveUsers(all); u = all[name]; good = true; }
+            else why = 'noname';
+          } else why = (byName && r.reason === 'nofunction') ? 'newdevice' : r.reason;
+        } else if (!u) why = 'newdevice';
+      }
+      if (!good) {
+        if (isAdmin) { const f = lock.fail(name); if (f.locked) { $('lErr').textContent = lock.msg(5 * 60 * 1000); return; } }
+        $('lErr').textContent = ({
+          unconfirmed: 'Please confirm your email first. Open the link we emailed you, then log in.',
+          offline: "Can't reach the server right now. Check your connection and try again.",
+          newdevice: 'No account with that username on this device. On a new device, log in with your email address.',
+          noname: 'This account has no username yet. Please contact support.'
+        })[why] || (isEmail ? 'Incorrect email or password.' : 'Incorrect username or password.');
+        return;
+      }
+      // Logged in from this device's own copy. For an online account, also tell the server (keeps "last active" right, picks up the
+      // member ID and any deletion request) and notice if the account was deleted online meanwhile. Waits at most 2.5 s; offline = skipped.
+      if (!isAdmin && !viaServer && u && u.email && window.TTSupa) {
+        try {
+          const r = await Promise.race([TTSupa.login(u.email, pw), wait(2500).then(() => null)]);
+          if (r && r.ok) { TTSupa.saveSession(name, r); const all = users(); if (all[name]) { Object.assign(all[name], { sb: 1 }, r.memberNo ? { no: r.memberNo, joined: r.joined } : {}, r.del !== undefined ? { del: r.del } : {}); saveUsers(all); } }
+          else if (r && r.reason === 'invalid' && u.sb && await TTSupa.available(name).catch(() => false)) {   // the name is free again = the online account is gone
+            const all = users(); delete all[name]; saveUsers(all);
+            Object.keys(localStorage).filter(k => k.indexOf('taratol_') === 0 && k.endsWith(':' + name)).forEach(k => localStorage.removeItem(k));
+            $('lErr').textContent = 'This account has been deleted.'; return;
+          }
+        } catch (x) {}
+      }
+      if (isAdmin) lock.clear(name);
+      if ($('lRemember').checked) localStorage.setItem(K.remember, name); else localStorage.removeItem(K.remember);
+      // Let the browser's own password manager offer to save the password (where supported)
+      try { if ($('lRemember').checked && window.PasswordCredential && navigator.credentials) await navigator.credentials.store(new PasswordCredential({ id: name, password: $('lPass').value, name })); } catch (x) {}
+      finish(name);
+    } catch (err) { $('lErr').textContent = err.message; } finally { if (!leaving) { stop(); if ($('lErr').textContent) TTDialog.alert($('lErr').textContent, { title: 'Login failed' }); } }
+  });
+
+  $('vSignup').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('sSubmit'), stop = busy(btn, 'Creating account\u2026'); const err = m => { $('sErr').textContent = m; };
+    try {
+      await wait(450);
+      const name = norm($('sUser').value), email = norm($('sEmail').value), pw = $('sPass').value, all = users();
+      if (!/^[a-z0-9._]{3,20}$/.test(name)) return err('Username must be 3-20 characters: letters, numbers, . or _');
+      if (RESERVED.includes(name)) return err('That username is reserved. Please pick another.');
+      if (all[name] && !all[name].pending) return err('That username is already taken on this device.');
+      if (!window.TTSupa || !TTSupa.validEmail(email)) return err('Enter a valid email address.');
+      if (pw.length < 8) return err('Password must be at least 8 characters.');
+      if (pw !== $('sPass2').value) return err('Passwords do not match.');
+      if (norm($('sA').value).length < 2) return err('Add an answer to your recovery question (at least 2 characters).');
+      if (!$('sTerms').checked) return err('Please agree to the Terms and Conditions to create an account.');
+      const r = await TTSupa.signup(name, email, pw);   // reserves the username and emails the confirmation link
+      if (!r.ok) return err(({
+        taken: 'That username is already taken.',
+        'email-taken': 'That email is already registered. Log in, or use Forgot password.',
+        offline: 'You need an internet connection to create an account.'
+      })[r.reason] || r.msg || 'Could not create the account. Please try again.');
+      const salt = newSalt(), aSalt = newSalt();
+      all[name] = Object.assign({ salt, hash: await hashPw(pw, salt), email, created: new Date().toISOString(), q: $('sQ').value, qa: { salt: aSalt, hash: await hashAnswer($('sA').value, aSalt) }, terms: { v: '1.0', at: new Date().toISOString() } }, r.session ? { sb: 1 } : { pending: 1 });
+      saveUsers(all);
+      localStorage.setItem('taratol_new:' + name, '1');   // the dashboard shows the welcome card once for this account
+      if (r.session) finish(name, true); else showCheck(email);   // "Confirm email" off in Supabase = logged in straight away
+    } catch (ex) { err(ex.message); } finally { if (!leaving) stop(); }
+  });
+})();
+</script>
+<script src="img-roll.js"></script>
+<script src="notice-bar.js"></script>
+<script src="footer.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="field-check.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

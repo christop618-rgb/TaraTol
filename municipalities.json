@@ -1,0 +1,414 @@
+[
+  {
+    "id": "basud",
+    "name": "Basud",
+    "description": "Known for its rich history and lush agricultural lands, Basud is a peaceful municipality offering heritage sites and natural waterfalls.",
+    "attractions": "Basud Church, Mampurok Falls, Colasi waterfalls trail",
+    "travelInfo": "Accessible via jeepney or tricycle from Daet town proper (approx. 15 mins travel time).",
+    "imageName": "basud",
+    "lat": 14.0647,
+    "lon": 122.9647,
+    "spots": [
+      {
+        "name": "Basud Church",
+        "categories": [
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Mampurok Falls",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "Colasi waterfalls trail",
+        "categories": [
+          "Nature"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capalonga",
+    "name": "Capalonga",
+    "description": "A coastal pilgrimage town famous for the Black Nazarene of Capalonga and beautiful uncrowded beaches.",
+    "attractions": "Capalonga Shrine, Mangkudo Island, San Roque Beach",
+    "travelInfo": "Accessible via public vans or buses from Daet or Labo (approx. 1.5 to 2 hours).",
+    "imageName": "capalonga",
+    "lat": 14.3167,
+    "lon": 122.5,
+    "spots": [
+      {
+        "name": "Capalonga Shrine",
+        "categories": [
+          "Heritage"
+        ],
+        "image": "capalonga",
+        "about": "The Diocesan Shrine of Jesus the Black Nazarene, also the parish church of St. Lucy, Virgin and Martyr, in the town of Capalonga. Across the river near the church is the largest mangrove forest in Camarines Norte by area, and the town is promoting the shrine as the centrepiece of its tourism.",
+        "culture": "Church records list the parish as dating from 1634. The Agta and Dumagat people are believed to be the first inhabitants of the area, then called Apalong. The Black Nazarene is celebrated in Capalonga each year, with a feast day on May 13, and the shrine is on the Diocese of Daet's list of Jubilee churches for 500 Years of Christianity in the Philippines."
+      },
+      {
+        "name": "Mangkudo Island",
+        "categories": [
+          "Island"
+        ],
+        "image": "capalonga",
+        "about": "Mangkudo Island is listed among the island attractions of Capalonga, on the northwest coast of Camarines Norte facing the Philippine Sea. This app does not yet have a verified description, travel time or fees for it.",
+        "culture": "Capalonga was first settled by the Agta and Dumagat people, who called the area Apalong. A verified history of the island itself has not been added yet."
+      },
+      {
+        "name": "San Roque Beach",
+        "categories": [
+          "Beach"
+        ],
+        "image": "capalonga",
+        "about": "San Roque is one of the barangays of Capalonga. Boorey-Boorey Island, known for its rock formations, is in the same barangay. Details of the beach itself, such as facilities and fees, have not been added yet.",
+        "culture": "Capalonga is one of the older towns of Camarines Norte (church records list 1634). Tagalog and Manide are spoken there. A verified history of the beach itself has not been added yet."
+      }
+    ]
+  },
+  {
+    "id": "daet",
+    "name": "Daet",
+    "description": "The capital town of Camarines Norte, renowned for the historic First Rizal Monument and gateway to Bagasbas Beach.",
+    "attractions": "Bagasbas Beach, First Rizal Monument, Museo Bulawan",
+    "travelInfo": "The central hub of Camarines Norte with direct bus connections from Manila and Naga City.",
+    "imageName": "daet",
+    "lat": 14.1137,
+    "lon": 122.955,
+    "spots": [
+      {
+        "name": "Bagasbas Beach",
+        "categories": [
+          "Beach"
+        ],
+        "image": "bagasbas",
+        "about": "Bagasbas Beach is a five-kilometer stretch of gray-and-brown sand in Daet, Camarines Norte, in the Bicol region of the Philippines. Widely regarded as the birthplace of Philippine surfing culture, it has drawn wave riders since long before Siargao rose to fame — offering consistent, year-round swells from the Pacific Ocean that suit beginners and seasoned surfers alike. Beyond surfing, it's also a popular kitesurfing spot and a laid-back local hangout, with joggers at dawn, families picnicking on the shore, and a lively strip of bars and backpacker inns facing the water. Simple, affordable, and refreshingly uncrowded compared to other major Philippine surf destinations, Bagasbas remains a favorite gateway to Camarines Norte's coastal charm.",
+        "culture": "The name \"Bagasbas\" traces back to the Bicolano word bagas, meaning \"rice\" — Barangay Bagasbas in Daet used to be a vast expanse of rice fields before it became known as the Surfing Capital of Bicol.\n\nBagasbas holds a special place in Philippine surfing history. It is considered one of the first places in the country where surfing culture was born — long before the popularity of Siargao, American servicemen and local enthusiasts caught waves here, giving Daet a claim as one of the birthplaces of the sport in the country. Because of this legacy, the Philippine Department of Tourism eventually turned it into a locally accredited surfing spot, cementing its identity as the town's main cultural and economic draw.\n\nOver time, the barangay transformed from an agricultural community into a beach town built around surf culture — an evolution reflected in the grassroots groups that now sustain it. For instance, the Bagasbas Surfers Club, founded in March 2021, now has 65 members responsible for maintaining the beach area and giving lessons to aspiring surfers, continuing a community-based, \"old-school\" surfing tradition rather than a heavily commercialized one.\n\nThe beach's history is also tied to the broader identity of Daet as a whole, which locals often link to the Bicolano phrase for \"to be close to each other,\" reflecting the town's origins as a historic meeting point for traders and settlers. Bagasbas is frequently paired with Daet's other major heritage landmark — the first Jose Rizal Monument in the country, part of the Rizal Heritage Trail — making the beach not just a surf destination but part of a larger cultural circuit tied to Philippine history and provincial identity.",
+        "travelTime": "15 mins from Daet",
+        "transit": "Tricycle / Jeepney",
+        "fee": "Free",
+        "signal": "Strong (4G/5G)",
+        "lat": 14.137,
+        "lon": 122.9828,
+        "featured": true
+      },
+      {
+        "name": "First Rizal Monument",
+        "categories": [
+          "Heritage"
+        ],
+        "about": "The First Rizal Monument stands in Rizal Park, at the corner of Justo Lukban and J.P. Rizal Streets in Daet. It is the first monument ever built to honor Dr. Jose Rizal and the oldest surviving Rizal monument in the Philippines.",
+        "culture": "Construction began on December 30, 1898, in line with Gen. Emilio Aguinaldo's decree making that day a national holiday in the \"Free Philippines\", and was finished in February 1899. It was paid for by the people of Camarines Norte and designed by Lt. Col. Antonio Sanz with help from Ildefonso Alegre of the Philippine Revolutionary Army. The National Historical Commission declared it a historical landmark in 1961, and a national monument on July 9, 2008."
+      },
+      {
+        "name": "Museo Bulawan",
+        "categories": [
+          "Heritage"
+        ],
+        "about": "Museo Bulawan, also called the \"Golden Museum\", is inside the Provincial Capitol Complex in Daet. It shows old photographs, World War II memorabilia, traditional clothing, old coins and paper money, shells, antique household items, paintings and gold jewelry.",
+        "culture": "Bulawan means \"gold\", a nod to the gold that has long been part of life in the province, especially around Paracale and Jose Panganiban. The museum also keeps portraits of past governors and busts of local heroes such as Gen. Vicente Lukban, Wenceslao Q. Vinzons Sr., Capt. Tomas M. Zaldua and Lt. Col. Francisco D. Boayes. Opening hours can change, so check with the Provincial Government before you go."
+      }
+    ]
+  },
+  {
+    "id": "jose_panganiban",
+    "name": "Jose Panganiban",
+    "description": "A historic mining town rich in mineral deposits and old Spanish-era heritage, surrounded by scenic coves.",
+    "attractions": "Plaridel Park, Paracale-Jose Panganiban Mining Trail, Luklukan Waters",
+    "travelInfo": "Accessible via jeepneys or vans from Daet (approx. 45 minutes).",
+    "imageName": "jose_panganiban",
+    "lat": 14.2981,
+    "lon": 122.6953,
+    "spots": [
+      {
+        "name": "Plaridel Park",
+        "categories": [
+          "Heritage"
+        ],
+        "image": "josepanganiban",
+        "about": "Plaridel Park is listed as an attraction in Jose Panganiban, a coastal town on Mambulao Bay in Camarines Norte. Plaridel is also the name of one of the town's barangays. This app does not yet have a verified description of the park itself.",
+        "culture": "Jose Panganiban was formerly called Mambulao, from \"mambulawan\", meaning bountiful in gold. It was renamed on December 1, 1934 to honour Jose Maria Panganiban, the Reform Movement writer who was born there on February 1, 1863. A verified history of the park itself has not been added yet."
+      },
+      {
+        "name": "Paracale-Jose Panganiban Mining Trail",
+        "categories": [
+          "Heritage"
+        ],
+        "image": "josepanganiban",
+        "about": "A route linked to the gold-mining area between Paracale and Jose Panganiban, the part of Camarines Norte long known as the province's gold country. This app does not yet have the trail's distance or difficulty. Stay on public paths and ask a local guide.",
+        "culture": "Gold is why the Spaniards first came to Camarines Norte: Juan de Salcedo took an interest in the gold mines of Paracale. Jose Panganiban (Mambulao) became a mining town too, and its Philippine Iron Mines was once the largest iron mine in Asia. Small-scale gold mining continues in barangays such as Luklukan Sur, and some of it is unregistered or illegal, so do not enter mining areas."
+      },
+      {
+        "name": "Luklukan Waters",
+        "categories": [
+          "Beach"
+        ],
+        "image": "josepanganiban",
+        "about": "Luklukan is the name of two coastal barangays of Jose Panganiban, Luklukan Norte and Luklukan Sur, north of the town centre. This spot is listed as a scenic water spot there; facilities and fees have not been added yet.",
+        "culture": "Luklukan Norte used to be called Calogcog. Luklukan Sur is a gold-mining community, and gold mining has long been an important income there. A local folktale about Maria (Doña Ponay), told in Jose Panganiban, mentions a mine flooded by a creek connected to the Calogcog waterways."
+      }
+    ]
+  },
+  {
+    "id": "labo",
+    "name": "Labo",
+    "description": "The largest municipality in land area, famous for its sweet pineapples and the majestic Mt. Labo peak.",
+    "attractions": "Maligaya waterfalls, pineapple plantations, Mt. Labo eco-trail",
+    "travelInfo": "Easily reached via jeepney or bus from Daet (approx. 20-30 minutes).",
+    "imageName": "labo",
+    "lat": 14.1594,
+    "lon": 122.8306,
+    "spots": [
+      {
+        "name": "Maligaya waterfalls",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "pineapple plantations",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "Mt. Labo eco-trail",
+        "categories": [
+          "Nature"
+        ],
+        "about": "Mount Labo is a forested volcano, 1,544 meters above sea level, at the northwest end of the Bicol Peninsula. It spans Camarines Norte, Camarines Sur and Quezon, and Labo town is one of its gateways.",
+        "culture": "Mount Labo is an andesitic stratovolcano ringed by lava domes, with a base about 35 km wide. Its last activity, pyroclastic flows, was about 27,000 years ago, and PHIVOLCS lists it as potentially active. Trails can be steep and weather changes quickly, so ask the Labo municipal tourism office about current trail conditions and local guides before you hike."
+      }
+    ]
+  },
+  {
+    "id": "mercedes",
+    "name": "Mercedes",
+    "description": "A premier fishing port municipality surrounded by island paradises like the Seven Islands (Cabusiran, Apuao Grande, etc.).",
+    "attractions": "Mercedes Fish Port, Siete Indios Islands, Apuao Grande Island",
+    "travelInfo": "Short 15-minute jeepney or tricycle ride from Daet capital.",
+    "imageName": "mercedes",
+    "lat": 14.1086,
+    "lon": 123.0117,
+    "spots": [
+      {
+        "name": "Mercedes Fish Port",
+        "categories": [
+          "Beach"
+        ],
+        "image": "mercedes",
+        "about": "Mercedes Fish Port is the working harbour of Mercedes, a quiet fishing town in Camarines Norte. Island-hopping boat tours to the town's seven small islands have been arranged from the port, where the municipal tourism office has also been based.",
+        "culture": "Mercedes was originally called Barra, a barangay of Daet. It was renamed after Doña Mercedes, a wealthy woman remembered for helping the poor, and became its own municipality in 1948 (Republic Act No. 341), together with islands that used to belong to Daet. Fishing remains central to town life, and its patron saint is St. Anthony of Padua."
+      },
+      {
+        "name": "Siete Indios Islands",
+        "categories": [
+          "Island"
+        ],
+        "image": "mercedes",
+        "about": "A group of seven small islands off Mercedes, more widely known as the Siete Pecados (\"Seven Sins\"): Apuao Grande, Apuao Pequeña, Caringo, Canimog, Canton, Quinapaguian and Malasugui. Only Apuao Grande and Canimog are inhabited. Visitors go island-hopping for white-sand beaches, a sandbar, a lighthouse on Canimog and the seaweed farms of Caringo. (This app lists the group as \"Siete Indios Islands\"; most sources call it Siete Pecados.)",
+        "culture": "These islands belonged to Daet until Mercedes became a municipality in 1948. \"Siete Pecados\" is Spanish for \"seven sins\". Island life centres on fishing and seaweed farming, especially on Caringo."
+      },
+      {
+        "name": "Apuao Grande Island",
+        "categories": [
+          "Island"
+        ],
+        "image": "mercedes",
+        "about": "Apuao Grande is the best-known island of Mercedes, with white sand, agoho trees that look like pines, mangroves, and basic beach cottages for overnight camping and picnics. A sandbar links it to the neighbouring Apuao Pequeña (Apuao Munti), which you can walk to at low tide. Kayaks and other water-sports gear can be rented.",
+        "culture": "Apuao Grande has the ruins of an old resort, reportedly run by an Australian-owned hotel chain and abandoned in the 1980s. Today visitors mostly camp on the beach. Together with Apuao Pequeña it is a camping island rather than a luxury stop."
+      }
+    ]
+  },
+  {
+    "id": "paracale",
+    "name": "Paracale",
+    "description": "An ancient gold-mining center with picturesque coastal vistas and traditional artisanal panning communities.",
+    "attractions": "Maculabo Island, Paracale Church, local gold panning sites",
+    "travelInfo": "Accessible via regular public vans and jeeps from Daet (approx. 45 mins).",
+    "imageName": "paracale",
+    "lat": 14.2819,
+    "lon": 122.7889,
+    "spots": [
+      {
+        "name": "Maculabo Island",
+        "categories": [
+          "Island"
+        ],
+        "about": "Maculabo (also spelled Macolabo) is an island barangay of Paracale, about 4 km long and part of the Calaguas island group on the Philippine Sea. About 860 people live there, mostly farming and fishing.",
+        "culture": "Travelers know Maculabo mainly as a major stop-over on the way to Tinaga Island and its long beach, Mahabang Buhangin. The barangay also includes the uninhabited Samur Island, about 7 km to the northwest. Boat trips depend on sea conditions, so confirm the boat and weather before you plan the crossing."
+      },
+      {
+        "name": "Paracale Church",
+        "categories": [
+          "Heritage"
+        ]
+      },
+      {
+        "name": "local gold panning sites",
+        "categories": [
+          "Heritage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "san_lorenzo_ruiz",
+    "name": "San Lorenzo Ruiz",
+    "description": "A tranquil inland agricultural municipality named after the Filipino saint, featuring rolling hills and rivers.",
+    "attractions": "Local river viewpoints, agricultural tourism sites, town plaza",
+    "travelInfo": "Accessible via local jeepneys from Labo or Daet.",
+    "imageName": "san_lorenzo_ruiz",
+    "lat": 14.1167,
+    "lon": 122.8833,
+    "spots": [
+      {
+        "name": "Local river viewpoints",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "agricultural tourism sites",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "town plaza",
+        "categories": [
+          "Heritage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "san_vicente",
+    "name": "San Vicente",
+    "description": "The historic 'SHED' capital of the province, famous for its centuries-old Spanish-era irrigation dam (Banawe of Camarines Norte).",
+    "attractions": "Spanish-era Dam, San Vicente Church, local weaving crafts",
+    "travelInfo": "Just 10-15 minutes away from Daet via jeepney or tricycle.",
+    "imageName": "san_vicente",
+    "lat": 14.1,
+    "lon": 122.8667,
+    "spots": [
+      {
+        "name": "Spanish-era Dam",
+        "categories": [
+          "Heritage"
+        ]
+      },
+      {
+        "name": "San Vicente Church",
+        "categories": [
+          "Heritage"
+        ]
+      },
+      {
+        "name": "local weaving crafts",
+        "categories": [
+          "Heritage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa_elena",
+    "name": "Santa Elena",
+    "description": "The northwestern gateway to Camarines Norte bordering Quezon province, known for rich forests and river networks.",
+    "attractions": "Banao River, Santa Elena Eco-Park, local boundary viewpoints",
+    "travelInfo": "Accessible via Maharlika Highway buses passing through the boundary.",
+    "imageName": "santa_elena",
+    "lat": 14.175,
+    "lon": 122.3833,
+    "spots": [
+      {
+        "name": "Banao River",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "Santa Elena Eco-Park",
+        "categories": [
+          "Nature"
+        ]
+      },
+      {
+        "name": "local boundary viewpoints",
+        "categories": [
+          "Nature"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "talisay",
+    "name": "Talisay",
+    "description": "A charming, compact municipality adjacent to Daet, known for local delicacies and friendly communities.",
+    "attractions": "Talisay Municipal Plaza, heritage homes, local food stops",
+    "travelInfo": "Minutes away from Daet via tricycle or jeepney.",
+    "imageName": "talisay",
+    "lat": 14.15,
+    "lon": 122.95,
+    "spots": [
+      {
+        "name": "Talisay Municipal Plaza",
+        "categories": [
+          "Heritage"
+        ]
+      },
+      {
+        "name": "heritage homes",
+        "categories": [
+          "Heritage"
+        ]
+      },
+      {
+        "name": "local food stops",
+        "categories": [
+          "Heritage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vinzons",
+    "name": "Vinzons",
+    "description": "A historic coastal town rich in revolutionary history, boasting old stone churches and pristine shores.",
+    "attractions": "Vinzons Church (one of the oldest in the province), Calaguas Island",
+    "travelInfo": "Accessible via jeepney or tricycle from Daet (approx. 10-15 minutes).",
+    "imageName": "vinzons",
+    "lat": 14.1806,
+    "lon": 122.9097,
+    "spots": [
+      {
+        "name": "Vinzons Church (one of the oldest in the province)",
+        "categories": [
+          "Heritage"
+        ],
+        "about": "Saint Peter the Apostle Church (Parroquia de San Pedro Apostol) is the parish church of Vinzons, in the Diocese of Daet. It is a Baroque-style church with a plain triangular-pediment facade, an arched main door and a square bell tower on the left.",
+        "culture": "Franciscan friars founded the town of Tacboan in 1581, and a church was built in 1611, which is why this is described as the oldest church in Camarines Norte. In 1624 the town moved to Indan, where a new church with the same patron was built. After World War II, Indan was renamed Vinzons in honor of Wenceslao Vinzons. A fire destroyed the church on December 26, 2012. It was restored and inaugurated on June 29, 2015, the feast of St. Peter the Apostle."
+      },
+      {
+        "name": "Calaguas Island",
+        "categories": [
+          "Beach",
+          "Island"
+        ],
+        "image": "calaguas",
+        "about": "Calaguas Island is one of the most pristine and unspoiled beaches in the Philippines, under the administrative jurisdiction of the municipality of Vinzons. The minor Maculabo Island is under the jurisdiction of the neighboring municipality of Paracale. With powdery white sand and crystal clear turquoise waters, it remains largely undeveloped, making it a paradise for those seeking untouched natural beauty.",
+        "culture": "Calaguas Islands have long served as remote, seasonal fishing grounds for mainland Bicolano seafaring communities. Exposed to the open Pacific, their natural isolation historically protected them from rapid commercialization, preserving traditional coastal settlements and a quiet, off-grid way of life until eco-tourism grew in the late 2000s.\n\nCulturally, life on the islands revolves around maritime rhythms, small-scale fishing, and coconut harvesting. The community upholds a close-knit coastal identity shaped by folk Catholicism and sea-based superstitions—most visible in the annual tradition of blessing fishing boats—alongside a distinct reliance on preserved foods and ginataan (coconut milk) cuisine born from generations of isolated island living.",
+        "travelTime": "3–4 hrs from Daet",
+        "transit": "Bus / Pumpboat",
+        "fee": "₱50–100",
+        "signal": "Limited",
+        "lat": 14.4766,
+        "lon": 122.9392,
+        "featured": true
+      }
+    ]
+  }
+]

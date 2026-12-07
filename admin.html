@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TaraTol Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="admin.css">
+<script src="dialog.js"></script></head>
+<body>
+
+<!-- Log in / first-time setup -->
+<div id="authBox" class="ad-auth" hidden>
+  <form id="authForm" class="ad-auth-card" novalidate>
+    <svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><defs><linearGradient id="alg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38C5C8"/><stop offset="1" stop-color="#f6d365"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#alg)"/><path d="M24 11c-5.5 0-9.5 4.2-9.5 9.4 0 6.8 9.5 16.6 9.5 16.6s9.5-9.8 9.5-16.6C33.5 15.2 29.5 11 24 11z" fill="#063B46"/><circle cx="24" cy="20.5" r="3.6" fill="#fff"/></svg>
+    <h1 id="authTitle">TaraTol Admin</h1>
+    <p id="authSub"></p>
+    <label>Email<input id="aUser" type="email" autocomplete="username" autocapitalize="none" inputmode="email"></label>
+    <label>Password<input id="aPass" type="password" autocomplete="current-password"></label>
+    <div class="ad-row"><label class="ad-ck"><input id="aKeep" type="checkbox"> Keep me signed in (30 days)</label><a href="recover.html" id="aForgot" class="ad-link">Forgot password?</a></div>
+    <p id="authErr" class="ad-err" role="alert"></p>
+    <button id="authBtn" class="ad-btn">Log in</button>
+    <p class="ad-note"><a href="index.html" style="color:#38C5C8">&larr; Back to the TaraTol site</a></p>
+  </form>
+</div>
+
+<!-- App shell -->
+<div id="app" class="ad-shell" hidden>
+  <aside class="ad-side">
+    <div class="ad-brand"><svg viewBox="0 0 48 48" class="logo" aria-hidden="true" style="width:34px;height:34px"><rect width="48" height="48" rx="12" fill="#38C5C8"/><path d="M24 11c-5.5 0-9.5 4.2-9.5 9.4 0 6.8 9.5 16.6 9.5 16.6s9.5-9.8 9.5-16.6C33.5 15.2 29.5 11 24 11z" fill="#063B46"/><circle cx="24" cy="20.5" r="3.6" fill="#fff"/></svg><div><b>TaraTol</b><span>Admin</span></div></div>
+    <button class="ad-bell" type="button" data-bell aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="ad-badge" hidden></span></button><button id="navToggle" class="ad-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="adNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg></button>
+    <nav id="adNav" class="ad-nav" aria-label="Admin sections"></nav>
+    <div class="ad-me"><b id="meName"></b><div class="row"><a class="ad-btn dark sm" href="dashboard.html">View site</a><button id="btnOut" class="ad-btn dark sm" type="button">Log out</button></div></div>
+  </aside>
+  <div class="ad-main">
+    <header class="ad-top"><div><h2 id="viewTitle"></h2><p id="viewSub"></p></div>
+      <div class="ad-tools"><button class="ad-bell" type="button" data-bell aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="ad-badge" hidden></span></button><div class="ad-mtop"><a class="ad-btn sec sm" href="dashboard.html">Site</a><button id="btnOut2" class="ad-btn sec sm" type="button">Log out</button></div></div></header>
+    <div id="pwWarn" class="ad-warn" hidden></div>
+    <nav id="adSub" class="ad-sub" aria-label="Section" hidden></nav>
+    <main id="view" class="ad-view" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Log out confirmation -->
+<style>
+  #admOutModal { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.6); }
+  #admOutModal.open { display: flex; }
+  #admOutModal .out-box { width: 100%; max-width: 360px; border-radius: 24px; background: #1c1c1e; color: #fff; border: 1px solid rgba(255,255,255,.15); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  #admOutModal h2 { font-size: 20px; font-weight: 600; margin: 0; }
+  #admOutModal p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #d1d5db; }
+  #admOutModal .out-row { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  #admOutModal .out-row button { flex: 1 1 140px; height: 44px; border-radius: 9999px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background .2s ease, filter .2s ease; }
+  #admOutCancel { background: rgba(255,255,255,.1); color: #f3f4f6; border: 0; }
+  #admOutCancel:hover { background: rgba(255,255,255,.2); }
+  #admOutOk { background: transparent; color: #f87171; border: 1px solid #f87171; }
+  #admOutOk:hover { background: rgba(248,113,113,.15); }
+  .ad-auth-card .pw-wrap { margin-top: 4px; }
+  .ad-auth-card .pw-wrap > input { margin-top: 0; }
+</style>
+<div id="admOutModal" role="dialog" aria-modal="true" aria-labelledby="admOutTitle">
+  <div class="out-box">
+    <h2 id="admOutTitle">Log out?</h2>
+    <p>You will need to log in again to use the admin panel.</p>
+    <div class="out-row">
+      <button id="admOutCancel" type="button">Stay logged in</button>
+      <button id="admOutOk" type="button">Yes, log out</button>
+    </div>
+  </div>
+</div>
+<script>
+  /* every admin Log out button asks first; run(fn) is called only after "Yes, log out" */
+  window.ttAdminConfirmOut = function (run) {
+    var m = document.getElementById('admOutModal'), ok = document.getElementById('admOutOk'), no = document.getElementById('admOutCancel');
+    function close() { m.classList.remove('open'); document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    m.classList.add('open'); no.focus(); document.addEventListener('keydown', key);
+    no.onclick = close; m.onclick = function (e) { if (e.target === m) close(); };
+    ok.onclick = function () { ok.disabled = true; Promise.resolve(run()).then(function () { ok.disabled = false; close(); }, function () { ok.disabled = false; close(); }); };
+  };
+</script>
+
+<div id="modalRoot"></div>
+<div id="adToast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="places.js"></script>
+<script src="extra-places.js"></script>
+<script src="featured.js"></script>
+<script src="auth.js"></script>
+<script src="supabase.js"></script>
+<script src="site-sync.js"></script>
+<script src="fare-engine.js"></script>
+<script src="admin-data.js"></script>
+<script src="admin-online.js"></script>
+<script src="image-compress.js"></script>
+<script src="admin.js"></script>
+<script src="field-check.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="admin-reviews.js"></script>
+</body>
+</html>

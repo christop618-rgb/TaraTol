@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TaraTol - Dashboard & Tariffs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>.hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .hf-h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; margin: 0 0 4px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .hf-sub { font-size: 12px; color: rgba(255,255,255,.95); text-shadow: 0 1px 3px rgba(0,0,0,.55); margin: 0 0 12px; line-height: 1.5; }
+  .hf-morewrap { text-align: center; margin: 14px 0 4px; }
+  .hf-morebtn { padding: 10px 22px; }
+  .hf-nophoto { cursor: default; }
+  .hf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .hf-chip { border: 1px solid rgba(6,59,70,.25); background: rgba(255,255,255,.7); color: #063B46; font: 700 12px Inter, sans-serif; padding: 7px 14px; border-radius: 9999px; cursor: pointer; }
+  .hf-chip.on { background: #063B46; color: #fff; border-color: #063B46; }
+  .hf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 8px; }
+  .hf-card { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(6,59,70,.12); box-shadow: 0 4px 14px rgba(6,59,70,.1); display: flex; flex-direction: column; }
+  .hf-photo { position: relative; aspect-ratio: 4 / 3; flex: none; overflow: hidden; background: #cbd5e1; border: 0; padding: 0; cursor: zoom-in; display: block; width: 100%; }
+  .hf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hf-tag { position: absolute; left: 8px; top: 8px; font: 700 10px Inter, sans-serif; padding: 3px 9px; border-radius: 9999px; background: rgba(6,59,70,.8); color: #fff; }
+  .hf-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .hf-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px; color: #063B46; margin: 0; }
+  .hf-town { font: 600 11px Inter, sans-serif; color: #0e7c86; text-transform: uppercase; letter-spacing: .05em; }
+  .hf-spots { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hf-spot { font: 600 11px Inter, sans-serif; color: #063B46; background: rgba(56,197,200,.15); border: 1px solid rgba(14,124,134,.3); border-radius: 9999px; padding: 6px 11px; cursor: pointer; }
+  .hf-spot.on { background: #063B46; color: #fff; border-color: #063B46; }
+  .hf-info { margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(6,59,70,.12); font-size: 12px; line-height: 1.55; color: #1f3a44; max-height: 320px; overflow-y: auto; }
+  .hf-info h4 { font: 700 14px 'Playfair Display', serif; color: #063B46; margin: 0 0 4px; }
+  .hf-info h5 { font: 800 10px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0e7c86; margin: 10px 0 2px; }
+  .hf-info p { margin: 0 0 6px; }
+  .hf-more { display: inline-block; margin-top: 4px; font: 700 12px Inter, sans-serif; color: #0e7c86; }
+  .hf-note { font-size: 10px; color: #64748B; margin: 0; }
+  .hf-view { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; gap: 10px; }
+  .hf-view[hidden] { display: none; }
+  .hf-view img { max-width: 100%; max-height: 80dvh; object-fit: contain; border-radius: 10px; }
+  .hf-view p { color: #fff; font: 600 13px Inter, sans-serif; margin: 0; text-align: center; }
+  .hf-view button { position: absolute; right: 14px; top: 14px; background: rgba(255,255,255,.2); color: #fff; border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body data-page="dashboard" data-has-fab class="glass-page bg-dashboardBg flex flex-col h-[100dvh] text-textDark overflow-x-hidden">
+<script src="nav-early.js"></script>
+<div class="px-5 pt-7 pb-4 shrink-0 bg-tealDark text-white shadow-md">
+    <p id="welcomeMsg" class="font-serif text-lg font-semibold mb-1.5">Welcome!</p>
+    <p class="text-xs uppercase tracking-wider opacity-80 mb-1">TaraTol - Your Travel Tour Guide</p>
+    <h1 class="font-serif text-2xl font-bold">Camarines Norte Hub</h1>
+    <div class="glass-search mt-3 bg-white rounded-full px-4 py-2.5 flex items-center shadow-inner">
+        <svg class="w-5 h-5 text-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <input type="text" id="searchInput" aria-label="Search towns, fares or destinations" placeholder="Search towns, fares or destinations (Enter)..." class="bg-transparent border-none focus:outline-none w-full ml-2 text-sm text-textDark placeholder-textMuted">
+    </div>
+    <button type="button" id="askTaraBtn" onclick="openTara()" class="ask-tara-btn mt-3 bg-turquoise text-white font-bold text-sm rounded-full px-5 py-2.5 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+        Ask Tara AI
+    </button>
+</div>
+
+<script>(function(){ var n = null; try { n = localStorage.getItem('taratol_session'); } catch (e) {} var el = document.getElementById('welcomeMsg'); if (el) el.textContent = 'Welcome, ' + (n || 'Traveler') + '!'; })();</script>
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-8">
+    <div class="px-5 mt-5">
+        <div class="flex justify-between items-center mb-3"><h2 class="font-serif text-lg font-bold">Featured Spots</h2><a href="search.html" class="glass-link text-xs text-turquoise font-bold">Browse all</a></div>
+        <div id="featuredList" class="flex gap-3 overflow-x-auto hide-scrollbar"></div>
+    </div>
+    <div class="px-5 mt-5">
+        <h2 class="font-serif text-lg font-bold mb-3">My Progress</h2>
+        <div class="bg-cardSurface rounded-[18px] p-5 shadow-sm border border-gray-100">
+            <div class="flex items-center gap-4 mb-4"><div class="flex-1 bg-dashboardBg h-2 rounded-full overflow-hidden"><div id="progressFill" class="bg-turquoise h-full rounded-full" style="width:0%"></div></div><span id="progressPct" class="text-turquoise font-bold text-sm">0%</span></div>
+            <div class="grid grid-cols-3 text-center">
+                <div><p id="statEarned" class="font-bold text-xl text-tealDark">0</p><p class="text-xs text-textMuted">Earned</p></div>
+                <div><p id="statPhotos" class="font-bold text-xl text-tealDark">0</p><p class="text-xs text-textMuted">Photos</p></div>
+                <div><p id="statDiary" class="font-bold text-xl text-tealDark">0</p><p class="text-xs text-textMuted">Diary Logs</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live LTFRB Transport & Fare Tariffs Section -->
+    <div class="px-5 mt-5">
+        <div class="flex justify-between items-center mb-3">
+            <h2 class="font-serif text-lg font-bold">Camarines Norte Fare Tariffs</h2>
+        </div>
+        <div class="bg-cardSurface rounded-[18px] p-5 shadow-sm border border-gray-100 mb-4">
+            <p class="text-xs text-textMuted mb-4 leading-relaxed">TaraTol fare guide for Camarines Norte. Taxis are metered, rates change and tricycle fares are set by each local government, so confirm the current rate before you ride:</p>
+            <div class="space-y-3" id="tariffList">
+                <div class="flex justify-between items-center bg-dashboardBg p-3 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                        <span class="text-xs font-semibold text-textDark">Jeepney / Multicab (First 4 km, then &#8369;2 per km)</span>
+                    </div>
+                    <span class="text-turquoise font-bold text-sm">₱15.00</span>
+                </div>
+                <div class="flex justify-between items-center bg-dashboardBg p-3 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                        <span class="text-xs font-semibold text-textDark">Taxi, e.g. Eli Crab Taxi (Flag-down)</span>
+                    </div>
+                    <span class="text-turquoise font-bold text-sm">₱45.00</span>
+                </div>
+                <div class="flex justify-between items-center bg-dashboardBg p-3 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                        <span class="text-xs font-semibold text-textDark">Provincial Bus (First 4 km, then &#8369;2 per km)</span>
+                    </div>
+                    <span class="text-turquoise font-bold text-sm">₱15.00</span>
+                </div>
+                <div class="flex justify-between items-center bg-dashboardBg p-3 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                        <span class="text-xs font-semibold text-textDark">Modern Bus (First 3 km, then &#8369;5 per km)</span>
+                    </div>
+                    <span class="text-turquoise font-bold text-sm">₱20.00</span>
+                </div>
+                <div class="flex justify-between items-center bg-dashboardBg p-3 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                        <span class="text-xs font-semibold text-textDark">Municipal Tricycle (First 2 km, then &#8369;5 per km; &#8369;15 minimum for student, senior or PWD)</span>
+                    </div>
+                    <span class="text-turquoise font-bold text-sm">₱20.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-5 mt-2">
+        <div class="flex justify-between items-center mb-3">
+            <h2 class="font-serif text-lg font-bold">Latest Fare Updates</h2>
+        </div>
+        <div class="bg-cardSurface rounded-[18px] p-5 shadow-sm border border-gray-100 mb-4">
+            <div data-fare-live data-count="4" data-live="1" data-link="transparencies.html"></div>
+        </div>
+    </div>
+
+    <div class="px-5 mt-2">
+        <h2 class="font-serif text-lg font-bold mb-3">Towns</h2>
+        <div class="bg-cardSurface rounded-[18px] p-4 shadow-sm border border-gray-100 mb-4"><div id="townList" class="space-y-2"></div></div>
+    </div>
+
+    <div class="px-5 mt-2" id="historical">
+        <section aria-labelledby="hfTitle">
+            <h2 id="hfTitle" class="hf-h2">Historical Features</h2>
+            <div id="hfChips" class="hf-chips" role="group" aria-label="Filter by category"></div>
+            <div id="hfGrid" class="hf-grid"></div>
+            <div class="hf-morewrap"><button type="button" id="hfMore" class="hf-chip hf-morebtn" aria-expanded="false" hidden>Show more places</button></div>
+        </section>
+    </div>
+
+
+
+</div>
+
+<div id="hfView" class="hf-view" hidden><button id="hfClose" type="button" aria-label="Close">&times;</button><img id="hfViewImg" alt=""><p id="hfViewCap"></p></div>
+
+<script defer src="fare-engine.js"></script>
+<script defer src="fare-live.js"></script>
+<script defer src="home-extras.js"></script>
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script src="tara-voice.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+<script src="welcome.js"></script>
+<script src="all-places.js"></script>
+<script src="trip.js"></script>
+</body>
+</html>

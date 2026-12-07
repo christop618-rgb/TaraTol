@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Password recovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  .field { background: #2a2a2d; border: 1px solid rgba(255,255,255,.14); }
+  .field:focus { outline: none; border-color: #38C5C8; }
+  /* the panel keeps a phone-card width instead of stretching across a wide screen */
+  .glass-login-panel { width: 100%; max-width: 440px; margin-left: auto; margin-right: auto; }
+  .w-16 { width: 4rem; } .h-16 { height: 4rem; }
+  /* phone browsers in "desktop site" mode draw a ~980px-wide page and shrink it: enlarge the card so it stays readable */
+  @media (pointer: coarse) and (min-width: 700px) { .glass-login-panel { zoom: 1.8; } }
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body class="glass-page glass-dark bg-[#0b0e13] text-white font-sans flex flex-col min-h-[100dvh]">
+<main class="flex-1 flex items-center justify-center p-6">
+  <section class="glass-login-panel w-full max-w-[440px] bg-[#1c1c1e] rounded-3xl px-6 py-10 flex flex-col items-center">
+    <a href="login.html" class="flex items-center gap-3 mb-8" aria-label="TaraTol">
+      <svg viewBox="0 0 48 48" class="w-12 h-12" aria-hidden="true"><defs><linearGradient id="lgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38C5C8"/><stop offset="1" stop-color="#f6d365"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#lgr)"/><path d="M24 11c-5.5 0-9.5 4.2-9.5 9.4 0 6.8 9.5 16.6 9.5 16.6s9.5-9.8 9.5-16.6C33.5 15.2 29.5 11 24 11z" fill="#063B46"/><circle cx="24" cy="20.5" r="3.6" fill="#fff"/></svg>
+      <span class="text-2xl font-semibold">TaraTol</span>
+    </a>
+
+    <div class="w-full">
+      <!-- Step 1: who are you? -->
+      <form id="vFind" class="flex flex-col gap-3" novalidate>
+        <h1 class="text-2xl font-semibold">Recover your password</h1>
+        <input id="rUser" class="field h-12 rounded-xl px-4 text-sm" placeholder="Email or username" aria-label="Email or username" autocomplete="username" autocapitalize="none">
+        <p id="fErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="fSubmit" class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Continue</button>
+      </form>
+
+      <!-- Email sent -->
+      <div id="vSent" class="hidden flex flex-col gap-3 items-center text-center">
+        <svg viewBox="0 0 24 24" class="w-14 h-14 text-turquoise" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <h1 class="text-2xl font-semibold">Check your email</h1>
+        <p id="sMsg" class="text-sm text-gray-300"></p>
+        <a href="login.html" class="mt-2 w-full h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110 flex items-center justify-center">Back to log in</a>
+      </div>
+
+      <!-- From the email link: choose a new password -->
+      <form id="vNew" class="hidden flex flex-col gap-3" novalidate>
+        <h1 class="text-2xl font-semibold">Choose a new password</h1>
+        <input id="nPw" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="New password (at least 8 characters)" aria-label="New password" autocomplete="new-password">
+        <input id="nPw2" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password">
+        <p id="nErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="nSubmit" class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Save new password</button>
+      </form>
+
+      <!-- Step 2: answer + new password -->
+      <form id="vReset" class="hidden flex flex-col gap-3" novalidate>
+        <h1 class="text-2xl font-semibold">Answer to reset</h1>
+        <p id="rQ" class="text-sm text-turquoise font-semibold"></p>
+        <input id="rAns" class="field h-12 rounded-xl px-4 text-sm" placeholder="Your answer" aria-label="Recovery answer" autocomplete="off">
+        <input id="rNew" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="New password (at least 8 characters)" aria-label="New password" autocomplete="new-password">
+        <input id="rNew2" type="password" class="field h-12 rounded-xl px-4 text-sm" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password">
+        <p id="rErr" role="alert" class="text-red-400 text-sm min-h-[1.25rem]"></p>
+        <button id="rSubmit" class="h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110">Reset password</button>
+      </form>
+
+      <!-- Done -->
+      <div id="vDone" class="hidden flex flex-col gap-3 items-center text-center">
+        <div class="w-16 h-16 rounded-full bg-turquoise/20 text-turquoise text-3xl flex items-center justify-center">&#10003;</div>
+        <h1 class="text-2xl font-semibold">Password updated</h1>
+        <a href="login.html" class="mt-4 w-full h-11 rounded-full bg-turquoise text-tealDark font-semibold hover:brightness-110 flex items-center justify-center">Back to log in</a>
+      </div>
+    </div>
+
+    <a id="rBack" href="login.html" class="mt-8 text-sm text-gray-400 hover:text-white">&larr; Back to log in</a>
+  </section>
+</main>
+<script src="auth.js"></script>
+<script src="supabase.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const { K, users, saveUsers, norm, newSalt, hashPw, hashAnswer } = window.TTAuth;
+  const MAX = 5, LOCK_MS = 5 * 60 * 1000;
+  const tries = () => { try { return JSON.parse(localStorage.getItem(K.tries)) || {}; } catch { return {}; } };
+  const setTries = t => localStorage.setItem(K.tries, JSON.stringify(t));
+  const show = id => ['vFind', 'vReset', 'vSent', 'vNew', 'vDone'].forEach(v => $(v).classList.toggle('hidden', v !== id));
+  let name = '';
+
+  // Opened from the reset link in the email: Supabase adds #access_token=...&type=recovery (or #error=... when the link is old)
+  let linkToken = '';
+  if (window.TTSupa) {
+    const h = TTSupa.fromHash();
+    if (h.type === 'recovery' && h.access_token) { linkToken = h.access_token; show('vNew'); $('rBack').classList.add('hidden'); setTimeout(() => $('nPw').focus(), 0); }
+    else if (h.error_code || h.error) { $('fErr').textContent = h.error_code === 'otp_expired' ? 'That reset link has expired or was already used. Request a new one below.' : 'That reset link did not work. Request a new one below.'; }
+    if (h.access_token || h.error_code || h.error) history.replaceState(null, '', location.pathname + location.search);   // keep the token out of the address bar / history
+  }
+
+  $('vNew').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('nSubmit'); btn.disabled = true; const err = m => { $('nErr').textContent = m; };
+    try {
+      const pw = $('nPw').value;
+      if (pw.length < 8) return err('New password must be at least 8 characters.');
+      if (pw !== $('nPw2').value) return err('Passwords do not match.');
+      const me = await TTSupa.user(linkToken);                       // who is this link for? (read before the password changes)
+      const r = await TTSupa.updatePassword(linkToken, pw);
+      if (!r.ok) return err(r.same ? 'Choose a password different from your current one.' : r.msg === 'offline' ? "Can't reach the server. Check your connection and try again." : 'That link has expired. Request a new reset link.');
+      const all = users();                                           // keep this device's copy in step so offline log-in uses the new password too
+      if (me && me.username && all[me.username]) { const u = all[me.username]; u.salt = newSalt(); u.hash = await hashPw(pw, u.salt); u.email = me.email || u.email; delete u.pending; saveUsers(all); }
+      try { localStorage.removeItem(K.session); } catch (x) {}
+      show('vDone');
+    } catch (ex) { err(ex.message); } finally { btn.disabled = false; }
+  });
+
+  $('vFind').addEventListener('submit', async e => {
+    e.preventDefault(); name = norm($('rUser').value);
+    if (!name) { $('fErr').textContent = 'Enter your email or username.'; return; }
+    if (name.includes('@')) {                                        // email: send the reset link
+      if (!TTSupa.validEmail(name)) { $('fErr').textContent = 'Enter a valid email address.'; return; }
+      const btn = $('fSubmit'); btn.disabled = true; $('fErr').textContent = '';
+      const r = await TTSupa.recover(name); btn.disabled = false;
+      if (r === 'offline') { $('fErr').textContent = "Can't reach the server. Check your connection and try again."; return; }
+      if (r === 'wait') { $('fErr').textContent = 'Too many requests. Please wait a minute and try again.'; return; }
+      if (r === 'error') { $('fErr').textContent = 'Could not send the email. Please try again.'; return; }
+      $('sMsg').textContent = 'If an account exists for ' + name + ', a reset link is on its way.'; show('vSent'); return;
+    }
+    const u = users()[name];
+    if (!u || u.role === 'admin') { $('fErr').textContent = "We couldn't find that username on this device. Try your email address instead."; return; }   // admin accounts are recovered only from the Admin log-in
+    if (!u.q || !u.qa) { $('fErr').textContent = u.email ? 'Enter your email address instead and we will send you a reset link.' : 'This account has no recovery question. Log in and add one from your profile, or create a new account.'; return; }
+    $('rQ').textContent = u.q; $('rAns').value = ''; $('rNew').value = ''; $('rNew2').value = ''; $('rErr').textContent = '';
+    show('vReset'); $('rAns').focus();
+  });
+
+  $('vReset').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('rSubmit'); btn.disabled = true; const err = m => { $('rErr').textContent = m; };
+    try {
+      const all = users(), u = all[name], t = tries(), rec = t[name] || { n: 0, until: 0 };
+      if (rec.until > Date.now()) return err(`Too many wrong answers. Try again in ${Math.ceil((rec.until - Date.now()) / 60000)} min.`);
+      if (!u || u.role === 'admin' || !u.qa) return err('Something changed. Start again.');
+      if ($('rNew').value.length < 8) return err('New password must be at least 8 characters.');
+      if ($('rNew').value !== $('rNew2').value) return err('Passwords do not match.');
+      if (await hashAnswer($('rAns').value, u.qa.salt) !== u.qa.hash) {
+        rec.n += 1; if (rec.n >= MAX) { rec.n = 0; rec.until = Date.now() + LOCK_MS; }
+        t[name] = rec; setTries(t);
+        return err(rec.until > Date.now() ? 'Too many wrong answers. Try again in 5 minutes.' : `That answer doesn't match. ${MAX - rec.n} tries left.`);
+      }
+      u.salt = newSalt(); u.hash = await hashPw($('rNew').value, u.salt); saveUsers(all);
+      delete t[name]; setTries(t);
+      try { if (localStorage.getItem(K.session) === name) localStorage.removeItem(K.session); } catch (x) {}   // sign out any old session
+      show('vDone'); $('rBack').classList.add('hidden');
+    } catch (ex) { err(ex.message); } finally { btn.disabled = false; }
+  });
+})();
+</script>
+<script src="notice-bar.js"></script>
+<script src="footer.js"></script>
+<script src="pw-toggle.js"></script>
+<script src="field-check.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

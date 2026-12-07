@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{background:#F4F6F7} .hide-scrollbar::-webkit-scrollbar{display:none} .hide-scrollbar{scrollbar-width:none}</style><script src="dialog.js"></script><script src="theme.js"></script></head>
+<body data-page="search" class="glass-page flex flex-col h-[100dvh] text-textDark font-sans">
+<script src="nav-early.js"></script>
+<div class="px-5 pt-7 pb-4 bg-tealDark text-white shrink-0">
+    <h1 class="font-serif text-2xl font-bold">Search</h1>
+    <input id="q" aria-label="Search destinations or towns" type="search" placeholder="Search destinations or towns" class="glass-search mt-3 w-full rounded-full px-4 py-2.5 text-sm text-textDark focus:outline-none">
+    <div id="pills" class="flex gap-2 mt-3 overflow-x-auto hide-scrollbar"><button data-cat="All" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-turquoise text-white">All</button><button data-cat="Beach" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-textDark">Beach</button><button data-cat="Heritage" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-textDark">Heritage</button><button data-cat="Nature" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-textDark">Nature</button><button data-cat="Island" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-textDark">Island</button></div>
+</div>
+<div id="results" class="flex-1 overflow-y-auto pb-8 px-5 mt-4 flex flex-col gap-3 hide-scrollbar"></div>
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script src="all-places.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script src="tara-voice.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+</body></html>

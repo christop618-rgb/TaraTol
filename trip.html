@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TaraTol - Trip Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body { background-color: #F4F6F7; overflow-x: hidden; } .hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.ach-track { position: relative; display: flex; justify-content: space-between; margin-top: 16px; padding: 0 2px; }
+.ach-line { position: absolute; left: 24px; right: 24px; top: 21px; height: 4px; border-radius: 4px; background: #E5E7EB; }
+.ach-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #cd7f32, #38C5C8); }
+.ach-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 52px; text-align: center; }
+.ach-step b { font: 700 12px Inter, sans-serif; color: #1F2937; margin-top: 5px; }
+.ach-step small { font: 600 10px Inter, sans-serif; color: #1f2937; }
+.ach-dot { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 1px #D1D5DB; background: #E5E7EB; color: #9CA3AF; filter: grayscale(1); opacity: .55; }
+.ach-step.on .ach-dot { filter: none; opacity: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.2); }
+.ach-bronze { background: radial-gradient(circle at 30% 25%, #f1b27a, #b86a2c 70%); color: #5a2d0c; }
+.ach-silver { background: radial-gradient(circle at 30% 25%, #ffffff, #b6bec7 70%); color: #3b4550; }
+.ach-gold { background: radial-gradient(circle at 30% 25%, #fff2a8, #e0a800 70%); color: #6b4a00; }
+.ach-diamond { background: radial-gradient(circle at 30% 25%, #ffffff, #7fe3f5 55%, #38a9d6 100%); color: #0b4a63; }
+
+/* ---- redesigned achievements ---- */
+.ach-hero { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, rgba(4,59,72,.78), rgba(14,124,134,.62)); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 10px 28px rgba(4,40,52,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.ach-ring { position: relative; width: 92px; height: 92px; flex: 0 0 auto; }
+.ach-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ach-ring circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+.ach-ring-bg { stroke: rgba(255,255,255,.2); }
+.ach-ring-fg { stroke: url(#achGrad); transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1); }
+.ach-ring-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 20px 'Playfair Display', Georgia, serif; }
+.ach-hero-info { min-width: 0; flex: 1; }
+.ach-hero-count b { font: 700 34px/1 'Playfair Display', Georgia, serif; }
+.ach-hero-count span { font: 600 15px Inter, sans-serif; opacity: .85; margin-left: 4px; }
+.ach-hero-count i { font-style: normal; }
+.ach-hero-label { font: 700 10px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-top: 4px; }
+.ach-next { margin-top: 9px; padding: 6px 10px; border-radius: 12px; background: rgba(4,40,52,.38); font: 600 11px/1.3 Inter, sans-serif; display: none; }
+.ach-next:not(:empty) { display: block; }
+.ach-next b { color: #fff; }
+
+.glass-page .ach-card { position: relative; padding: 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,.75); background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.58)); box-shadow: 0 8px 22px rgba(4,40,52,.18); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); overflow: hidden; }
+.ach-card:before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--rank, #D1D5DB); }
+.ach-head { display: flex; align-items: center; gap: 12px; }
+.ach-ico { width: 46px; height: 46px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; color: #fff; background: var(--rank, #9CA3AF); box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.ach-ico svg { width: 22px; height: 22px; }
+.ach-titles { flex: 1; min-width: 0; }
+.ach-titles h3 { font: 700 16px 'Playfair Display', Georgia, serif; color: #1F2937; margin: 0; }
+.ach-titles p { font: 500 12px/1.35 Inter, sans-serif; color: #374151; margin: 2px 0 0; }
+.ach-rank { flex: 0 0 auto; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font: 700 10px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--rank, #6B7280); }
+.ach-prog { margin-top: 14px; }
+.ach-prog-top { display: flex; justify-content: space-between; gap: 8px; font: 700 11px Inter, sans-serif; color: #0e5f68; }
+.ach-prog-top span:last-child { color: #374151; font-weight: 600; text-align: right; }
+.ach-bar { height: 8px; border-radius: 8px; background: rgba(4,40,52,.12); margin-top: 6px; overflow: hidden; }
+.ach-bar i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #38C5C8, #f6d365); transition: width .9s cubic-bezier(.4,0,.2,1); }
+.ach-card .ach-track { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(4,40,52,.18); }
+.ach-card.r-bronze { --rank: #8a4f12; } .ach-card.r-silver { --rank: #586370; } .ach-card.r-gold { --rank: #856000; } .ach-card.r-diamond { --rank: #0a6a8f; }
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body class="glass-page flex flex-col h-[100dvh] text-textDark">
+<script src="nav-early.js"></script>
+<div class="px-5 pt-7 pb-4 shrink-0 bg-tealDark text-white shadow-md"><h1 class="font-serif text-2xl font-bold">Trip Planner</h1><p class="text-turquoise text-xs mt-0.5 font-semibold">Camarines Norte</p></div>
+<div class="flex-1 overflow-y-auto hide-scrollbar px-5 pt-4 pb-8 flex flex-col gap-3">
+  <div class="bg-cardSurface tp-box" id="tpSet">
+    <b class="font-serif text-lg">Your trip</b>
+    <div class="tp-grid">
+      <label>How long<select id="tpLen" aria-label="Trip length"><option value="h">A few hours</option><option value="half">Half a day (about 4 hours)</option><option value="d1">1 day</option><option value="d2">2 days</option><option value="d3">3 days</option><option value="d4">4 days</option><option value="d5">5 days</option><option value="d6">6 days</option><option value="d7">7 days</option></select></label>
+      <label id="tpHoursWrap" hidden>Hours available<input id="tpHours" type="number" min="1" max="12" step="1" value="3" inputmode="numeric"></label>
+      <label>Start time<input id="tpTime" type="time" value="08:00"></label>
+      <label>Start from<select id="tpStart"><option value="first">My first stop</option></select></label>
+      <label id="tpModeWrap">Travel by<select id="tpMode"><option value="*">Cheapest option for each ride</option></select></label>
+      <label>Food &amp; extras per day (optional)<input id="tpFood" type="number" min="0" step="50" inputmode="numeric" placeholder="0"></label>
+    </div>
+  </div>
+  <div class="bg-cardSurface tp-box" id="tpFind">
+    <b class="font-serif text-lg">Add places</b>
+    <input id="tpInput" type="search" class="rounded-xl px-3 h-12" aria-label="Search places" placeholder="Search beaches, resorts, hotels, churches, towns..." autocomplete="off">
+    <div id="tpChips" class="tp-chips" role="group" aria-label="Kinds of place"></div>
+    <p class="text-xs" id="tpCount" role="status"></p>
+    <div data-no-result id="tpRes" class="flex flex-col gap-2"></div>
+    <button type="button" id="tpMore" class="tp-btn" hidden>Show more places</button>
+    <button type="button" id="tpOwn" class="tp-btn">+ Add my own stop (tap the map)</button>
+    <div id="tpOwnBox" hidden class="tp-box" style="padding:0">
+      <p class="text-xs" id="tpCStat" role="status"></p>
+      <label>Name of the stop<input id="tpCName" type="text" maxlength="60" placeholder="e.g. Aling Nena's carinderia" autocomplete="off"></label>
+      <div class="tp-grid"><button type="button" id="tpCGps" class="tp-btn">Use my location</button><button type="button" id="tpCAdd" class="tp-btn">Add stop</button></div>
+      <button type="button" id="tpCCancel" class="tp-x">Cancel</button>
+    </div>
+  </div>
+  <div id="tpMapBox" hidden>
+    <div id="tpMap" role="region" aria-label="Map of your trip route"></div>
+    <p id="tpMapMsg" hidden>The map needs an internet connection the first time. Your stops and budget below still work.</p>
+    <div id="tpRoadNote" role="status"></div>
+  </div>
+  <div data-no-result id="tpList" class="flex flex-col gap-3 shrink-0"></div>
+</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="fare-engine.js"></script>
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script src="tara-voice.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+<script src="all-places.js"></script>
+<script src="trip.js"></script>
+<script src="extras.js"></script>
+</body></html>

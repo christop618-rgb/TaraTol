@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Destination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{background:#F4F6F7} .hide-scrollbar::-webkit-scrollbar{display:none} .hide-scrollbar{scrollbar-width:none}</style><script src="dialog.js"></script><script src="theme.js"></script><style>
+.dp-btn{flex:1;padding:12px;border-radius:14px;font-weight:700;background:#fff;color:#063b46;border:2px solid #0e7c86}
+.dp-btn[aria-pressed=true]{background:#063b46;color:#fff}
+.dp-c{border-radius:18px;padding:16px;margin-top:12px;font-size:14px;line-height:1.6}.dp-c h2{font-weight:700;font-size:16px;margin-bottom:6px}.dp-c ul{padding-left:18px;list-style:disc}
+#dMap{background:#0e5f68!important;color:#fff!important}
+html[data-theme=dark] body .dp-btn{background:#13262d;color:#fff;border-color:#38C5C8}html[data-theme=dark] body .dp-btn[aria-pressed=true]{background:#0e5f68}
+.dp-row{display:flex;gap:8px}.dp-row .dp-btn{flex:1;min-width:0;text-align:center;font-size:14px;padding:12px 4px}
+#dRow .dp-btn{opacity:1!important;filter:none!important}#dRow button[aria-pressed=true]{background:#063b46!important;color:#fff!important}
+#rvPost{width:100%!important;justify-content:center}
+</style></head>
+<body data-page="detail" class="glass-page flex flex-col h-[100dvh] text-textDark font-sans">
+<script src="nav-early.js"></script>
+<div class="flex-1 overflow-y-auto pb-8 hide-scrollbar">
+    <div class="relative h-60 bg-gray-200"><img id="dImg" alt="" class="w-full h-full object-cover">
+        <a href="javascript:history.back()" aria-label="Back" class="absolute top-5 left-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-xl">&larr;</a></div>
+    <div class="px-5 -mt-6 relative">
+        <div class="bg-cardSurface rounded-[20px] p-5 shadow-md"><p id="dCat" class="text-turquoise text-xs font-bold"></p><h1 id="dTitle" class="font-serif text-2xl font-bold mt-1"></h1><p id="dTown" class="text-textMuted text-sm"></p></div>
+        <div data-no-result id="dRow" style="margin-top:12px"><div class="dp-row"><a id="dMap" class="dp-btn dp-go">Navigate</a><button id="dFav" type="button" class="dp-btn" aria-pressed="false"></button><button id="dTrip" type="button" class="dp-btn" aria-pressed="false">+ Trip</button></div></div>
+        <div id="dStats" class="grid grid-cols-2 gap-3 mt-3"></div>
+        <section class="dp-c bg-cardSurface"><h2>About</h2><p id="dAbout" class="whitespace-pre-line"></p></section>
+        <section class="dp-c bg-cardSurface" id="dSafeBox" hidden><h2>Safety tips</h2><ul id="dSafe"></ul></section>
+        <section class="dp-c bg-cardSurface"><h2>Cultural and historical background</h2><p id="dCulture" class="whitespace-pre-line"></p></section>
+    </div>
+</div>
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script src="tara-voice.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+<script src="trip.js"></script><script src="reviews.js"></script>
+<script src="extras.js"></script>
+</body></html>

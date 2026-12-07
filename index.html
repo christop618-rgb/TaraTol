@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TaraTol - Camarines Norte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body #ttFooter{margin-top:0}
+html{background:#063B46}
+.land-wrap{transition:opacity .4s ease,transform .4s ease}
+body.leaving .land-wrap{opacity:0;transform:scale(.96)}
+#goBtn.is-loading{pointer-events:none;cursor:progress}
+#goBtn .tt-spin{width:26px;height:26px;border-width:3px}
+@media (prefers-reduced-motion:reduce){.land-wrap{transition:none}}
+/* photo background: two layers cross-fade to whichever photo is on top of the deck */
+.land-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#063B46 url("img/lighthouse-bg.jpg") center/cover no-repeat}
+.land-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,52,.55),rgba(4,40,52,.78))}
+.land-wrap{position:relative;z-index:1;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:18px;margin:auto 0;padding:14px 0}
+/* the container: its own background follows the shuffle too */
+.land-box{position:relative;width:100%;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.4);padding:26px 22px 24px;display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.land-box .box-bg{position:absolute;inset:0;z-index:-2}
+.land-box .box-bg i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s ease}
+.land-box .box-bg i.on{opacity:1}
+.land-box:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,40,52,.35),rgba(4,40,52,.72));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.land-logo{line-height:0;margin-bottom:14px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.35)}.land-logo-svg{display:block}
+.land-box .land-sub{margin:0 0 18px}.land-box .land-tag{margin:0 0 24px}.land-box #goBtn{white-space:nowrap;width:100%;max-width:300px}
+.land-box h1{margin:0 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.photo-credits{width:min(100%,300px);border-radius:18px;border:1px solid rgba(255,255,255,.3);background:rgba(4,40,52,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12px;transition:background .2s ease}
+.photo-credits:hover{background:rgba(4,40,52,.7)}
+.photo-credits summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;font-weight:700;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}
+.photo-credits summary::-webkit-details-marker{display:none}
+.photo-credits summary svg{transition:transform .25s ease}
+.photo-credits[open] summary svg{transform:rotate(180deg)}
+.photo-credits ul{list-style:none;margin:0;padding:2px 14px 4px}
+.photo-credits li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.14)}
+.photo-credits li b{flex:0 0 auto}.photo-credits li span{text-align:right;opacity:.9}
+.photo-credits p{margin:0;padding:4px 14px 10px;text-align:center;opacity:.75;font-size:11px}
+/* mini card deck */
+.mini-deck{position:relative;width:min(100%,300px);height:140px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mini-deck img{position:absolute;object-fit:cover;box-shadow:0 12px 26px rgba(0,0,0,.45);will-change:left,top,width,height,transform;transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1),width .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1),opacity .9s ease,border-radius .9s ease}
+.mini-deck img[data-slot="0"]{left:0;top:26px;width:30%;height:98px;transform:rotate(-6deg);opacity:.9;z-index:1;border-radius:14px}
+.mini-deck img[data-slot="1"]{left:25%;top:0;width:50%;height:140px;transform:rotate(0);opacity:1;z-index:3;border-radius:20px;box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.55)}
+.mini-deck img[data-slot="2"]{left:70%;top:26px;width:30%;height:98px;transform:rotate(6deg);opacity:.9;z-index:2;border-radius:14px}
+@media (prefers-reduced-motion:reduce){.mini-deck img,.land-box .box-bg i{transition:none}}
+@media (max-height:640px){.land-wrap{gap:12px}.land-box{padding:18px 18px 18px}.land-logo{margin-bottom:8px}.land-logo-svg{width:68px;height:68px}.mini-deck{height:112px}.mini-deck img[data-slot="1"]{height:112px}.mini-deck img[data-slot="0"],.mini-deck img[data-slot="2"]{height:80px;top:20px}}
+</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body class="glass-page bg-tealDark text-white flex flex-col items-center min-h-[100dvh] font-sans px-6 overflow-y-auto overflow-x-hidden">
+<div class="land-bg" aria-hidden="true"></div>
+<div class="land-wrap">
+  <div class="land-box" id="landBox">
+    <div class="box-bg" aria-hidden="true"><i class="on"></i><i></i></div>
+    <div class="land-logo"><svg viewBox="0 0 48 48" class="land-logo-svg" width="84" height="84" aria-hidden="true"><defs><linearGradient id="lgLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38C5C8"/><stop offset="1" stop-color="#f6d365"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#lgLand)"/><path d="M24 11c-5.5 0-9.5 4.2-9.5 9.4 0 6.8 9.5 16.6 9.5 16.6s9.5-9.8 9.5-16.6C33.5 15.2 29.5 11 24 11z" fill="#063B46"/><circle cx="24" cy="20.5" r="3.6" fill="#fff"/></svg></div>
+    <h1 class="text-5xl font-serif font-bold mb-2 tracking-wide">TaraTol</h1>
+    <p class="land-sub text-xs tracking-[0.3em] opacity-90 uppercase font-semibold">Camarines Norte</p>
+    <p class="land-tag px-1 opacity-95 text-sm leading-relaxed text-center">Your travel companion for exploring all 12 municipalities of Camarines Norte, with a town map and fare references.</p>
+    <a id="goBtn" href="login.html" class="bg-turquoise text-white rounded-[32px] px-8 py-4 font-bold text-center w-[90%] max-w-[320px] shadow-xl hover:opacity-95 active:scale-95 transition-all text-base tracking-wide flex items-center justify-center gap-3">
+        Tara, Maglakbay!
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" /></svg>
+    </a>
+  </div>
+  <div class="mini-deck" id="miniDeck" role="img" aria-label="Photos of Camarines Norte">
+    <img src="img/bagasbas.jpg" alt="">
+    <img src="img/calaguas.jpg" alt="">
+    <img src="img/capalonga.jpg" alt="">
+  </div>
+  <details class="photo-credits" id="photoCredits">
+    <summary><span>Photo credits</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <ul><li><b>Mercedes</b><span>Public Information Office of Mercedes</span></li><li><b>Calaguas</b><span>Astrokidd travel and tours</span></li><li><b>Capalonga</b><span>Camarines Norte FB</span></li><li><b>Jose Panganiban</b><span>Expedia</span></li><li><b>Camarines Norte Map</b><span>Leaflet</span></li><li><b>Bagasbas</b><span>Escape Manila</span></li><li><b>Lighthouse</b><span>Traveloka</span></li><li><b>Map data</b><span>&copy; OpenStreetMap contributors</span></li></ul>
+    <p>Credits to the owners of all photos.</p>
+  </details>
+</div>
+<script>
+(() => {
+  const btn = document.getElementById('goBtn'), original = btn.innerHTML;
+  const SPIN_MS = 1000, FADE_MS = 400;        // how long the spinner shows, then how long the screen fades before the login page
+  let busy = false, timers = [];
+  btn.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;   // let "open in new tab" work normally
+    e.preventDefault();
+    if (busy) return; busy = true;
+    btn.style.width = btn.offsetWidth + 'px'; btn.style.height = btn.offsetHeight + 'px';   // keep the button size while the content changes
+    btn.classList.add('is-loading');
+    btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-label', 'Loading');
+    btn.innerHTML = '<span class="tt-spin" role="status"></span>';
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timers.push(setTimeout(() => {
+      document.body.classList.add('leaving');
+      timers.push(setTimeout(() => { location.href = btn.href; }, reduce ? 0 : FADE_MS));
+    }, SPIN_MS));
+  });
+  // coming back with the browser's Back button: show the normal button again
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    timers.forEach(clearTimeout); timers = []; busy = false;
+    document.body.classList.remove('leaving'); btn.classList.remove('is-loading');
+    btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-label');
+    btn.style.width = btn.style.height = ''; btn.innerHTML = original;
+  });
+})();
+</script>
+<script>
+(() => {
+  const deck = document.getElementById('miniDeck'), imgs = [...deck.querySelectorAll('img')];
+  const boxLayers = [...document.querySelectorAll('.box-bg i')];
+  let step = 0, active = 0;
+  const place = () => {
+    imgs.forEach((im, i) => im.setAttribute('data-slot', String((i + step) % imgs.length)));
+    const top = imgs.find(im => im.getAttribute('data-slot') === '1'), url = 'url("' + top.getAttribute('src') + '")';
+    active = 1 - active;                                   // the hidden layer takes the new photo, then fades in over the old one
+    [boxLayers].forEach(set => { set[active].style.backgroundImage = url; set[active].classList.add('on'); set[1 - active].classList.remove('on'); });
+  };
+  place();
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  const start = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) { step++; place(); } }, 3200); } };
+  start();
+  deck.addEventListener('click', () => { step++; place(); start(); });     // tap the deck to shuffle by hand
+})();
+</script>
+<script src="notice-bar.js"></script>
+<script src="footer.js"></script>
+<script defer src="supabase.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

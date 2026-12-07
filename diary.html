@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TaraTol - Travel Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body { background-color: #F4F6F7; overflow-x: hidden; } .hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+<script src="dialog.js"></script><script src="theme.js"></script></head>
+<body class="glass-page flex flex-col h-[100dvh] text-textDark">
+<script src="nav-early.js"></script>
+<div class="px-5 pt-7 pb-4 shrink-0 bg-tealDark text-white shadow-md relative flex justify-between items-center">
+    <div>
+        <h1 class="font-serif text-2xl font-bold">Travel Diary</h1>
+        <p class="text-turquoise text-xs mt-0.5 font-semibold">Your Experience Notes</p>
+    </div>
+</div>
+
+<div class="px-5 pt-4 shrink-0">
+    <button type="button" id="newDiaryBtn" onclick="window.openNewDiaryModal()" aria-label="New diary entry" class="glass-tile diary-add-tile rounded-[16px] font-bold"><span class="glass-tile-plus" aria-hidden="true">+</span><span>Add Entry</span></button>
+</div>
+<div id="diaryFeed" class="flex-1 overflow-y-auto hide-scrollbar pb-8 px-5 flex flex-col gap-4 mt-4">
+    <div class="bg-cardSurface rounded-[18px] p-5 shadow-sm border border-gray-100 animate-pulse">
+        <h3 class="font-serif text-lg font-bold text-gray-400">Loading Cloud Diary...</h3>
+        <p class="text-xs text-gray-300 mt-1">Loading your entries...</p>
+    </div>
+</div>
+
+<!-- Add Diary Modal -->
+<div id="diaryModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="bg-white rounded-[24px] p-6 w-full max-w-md shadow-2xl flex flex-col gap-4 animate-in fade-in duration-200">
+        <h3 id="diaryModalTitle" class="font-serif text-xl font-bold text-textDark">New Travel Diary Entry</h3>
+        <input type="hidden" id="diaryEditId">
+        <div>
+            <label class="block text-xs font-bold text-textMuted mb-1 uppercase tracking-wider">Destination or Title</label>
+            <input type="text" id="diaryTitle" placeholder="e.g. Calaguas Island Resort Stay" class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-turquoise">
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-textMuted mb-1 uppercase tracking-wider">Your Experience Note</label>
+            <textarea id="diaryContent" placeholder="Write about your resort experience across the 12 towns..." class="w-full border border-gray-200 p-3 rounded-xl text-sm h-32 focus:outline-none focus:border-turquoise"></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-textMuted mb-1 uppercase tracking-wider">Photos</label>
+            <input type="file" id="diaryPhotos" accept="image/*" multiple class="text-sm">
+        </div>
+        <div class="flex justify-end gap-3 mt-2">
+            <button onclick="document.getElementById('diaryModal').classList.add('hidden')" class="px-5 py-2.5 text-sm text-textMuted font-bold hover:bg-gray-100 rounded-xl">Cancel</button>
+            <button onclick="window.submitDiary()" class="px-5 py-2.5 text-sm bg-turquoise text-white font-bold rounded-xl shadow-md hover:bg-turquoise/90">Save Entry</button>
+        </div>
+    </div>
+</div>
+
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script src="tara-voice.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+</body>
+</html>

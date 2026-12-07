@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#38C5C8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaraTol - Feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { background: #F4F6F7; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { scrollbar-width: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .nf-h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; margin: 0 0 12px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .nf-view { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; gap: 10px; }
+  .nf-view[hidden] { display: none; }
+  .nf-view img { max-width: 100%; max-height: 80dvh; object-fit: contain; border-radius: 10px; }
+  .nf-view p { color: #fff; font: 600 13px Inter, sans-serif; margin: 0; text-align: center; }
+  .nf-view button { position: absolute; right: 14px; top: 14px; background: rgba(255,255,255,.2); color: #fff; border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+  .nf-box { background: #fff; border: 1px solid rgba(6,59,70,.12); border-radius: 18px; padding: 14px; box-shadow: 0 4px 14px rgba(6,59,70,.08); margin-bottom: 14px; }
+  .nf-field { width: 100%; border: 1px solid #d1d5db; border-radius: 12px; padding: 10px 12px; font: 500 14px Inter, sans-serif; color: #0f2a33; background: #fff; box-sizing: border-box; }
+  .nf-field:focus { outline: none; border-color: #38C5C8; }
+  textarea.nf-field { resize: vertical; min-height: 64px; }
+  .nf-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  .nf-row .nf-field { flex: 1 1 160px; width: auto; }
+  .nf-btn { background: #38C5C8; color: #fff; font: 700 13px Inter, sans-serif; border: 0; border-radius: 9999px; padding: 10px 18px; cursor: pointer; }
+  .nf-btn.alt { background: rgba(56,197,200,.15); color: #063B46; border: 1px solid rgba(14,124,134,.3); }
+  .nf-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .nf-prev { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .nf-pv { position: relative; width: 92px; height: 92px; border-radius: 12px; overflow: hidden; background: #0b1b20; }
+  .nf-pv img, .nf-pv video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nf-pvx { position: absolute; right: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(185,28,28,.92); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; padding: 0; }
+  .nf-pvs { position: absolute; left: 4px; bottom: 4px; font: 700 9px Inter, sans-serif; background: rgba(0,0,0,.65); color: #fff; padding: 2px 6px; border-radius: 9999px; }
+  .nf-vtag { position: absolute; left: 4px; top: 4px; font: 800 8px Inter, sans-serif; letter-spacing: .06em; background: rgba(6,59,70,.85); color: #fff; padding: 2px 6px; border-radius: 9999px; }
+  .nf-msg { font-size: 12px; font-weight: 600; min-height: 1.2em; color: #334155; margin: 8px 0 0; }
+  .nf-msg.err { color: #b91c1c; }
+  .nf-msg:empty { display: none; }
+  .nf-feed { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+  .nf-post { background: #fff; border: 1px solid rgba(6,59,70,.12); border-radius: 18px; padding: 14px; box-shadow: 0 4px 14px rgba(6,59,70,.08); }
+  .nf-head { display: flex; align-items: center; gap: 10px; }
+  .nf-av { border: 0; padding: 0; cursor: pointer; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #38C5C8, #f6d365); color: #063B46; font: 700 16px Inter, sans-serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .nf-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .nf-who b { font: 700 14px Inter, sans-serif; color: #063B46; }
+  .nf-who span { font: 500 11px Inter, sans-serif; color: #64748B; }
+  .nf-menuwrap { position: relative; }
+  .nf-more { width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: #475569; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .nf-more:hover, .nf-more[aria-expanded=true] { background: rgba(6,59,70,.1); color: #063B46; }
+  .nf-menu { position: absolute; right: 0; top: 36px; z-index: 20; min-width: 130px; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(4,40,52,.25); padding: 4px; }
+  .nf-menu[hidden] { display: none; }
+  .nf-menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 8px; font: 600 14px Inter, sans-serif; color: #063B46; cursor: pointer; }
+  .nf-menu button:hover { background: #E6F7F8; }
+  .nf-menu button.danger { color: #b91c1c; }
+  .nf-menu button.danger:hover { background: #fee2e2; }
+  .nf-edit { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+  .nf-edit textarea, .nf-edit input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font: 500 14px Inter, sans-serif; color: #063B46; background: #fff; }
+  .nf-edit textarea:focus, .nf-edit input:focus { outline: 2px solid #38C5C8; border-color: #38C5C8; }
+  .nf-edit-btns { display: flex; gap: 8px; }
+  .nf-edit-save { border: 0; border-radius: 999px; padding: 8px 18px; background: #0e7c86; color: #fff; font: 700 13px Inter, sans-serif; cursor: pointer; }
+  .nf-edit-save:disabled { opacity: .6; }
+  .nf-edit-cancel { border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 18px; background: #fff; color: #475569; font: 700 13px Inter, sans-serif; cursor: pointer; }
+  .nf-edit-msg { font: 500 12px Inter, sans-serif; color: #b91c1c; min-height: 0; }
+  .nf-notice { background: #fff; border-radius: 18px; border-left: 6px solid #38C5C8; padding: 14px 16px; margin: 0 0 14px; box-shadow: 0 8px 22px rgba(4,40,52,.18); }
+  .nf-nbadge { display: inline-block; font: 800 11px Inter, sans-serif; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; }
+  .nf-ntime { margin-left: 8px; font: 600 11px Inter, sans-serif; color: #475569; }
+  .nf-ntitle { margin: 8px 0 2px; font: 700 17px "Playfair Display", Georgia, serif; color: #063B46; }
+  .nf-ntext { margin: 4px 0 0; font: 500 14px/1.5 Inter, sans-serif; color: #1f2937; white-space: pre-line; word-break: break-word; }
+  .nf-del { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(185,28,28,.9); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+  .nf-text { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: #1f3a44; white-space: pre-wrap; word-break: break-word; }
+  .nf-grid { display: grid; gap: 6px; margin-top: 10px; grid-template-columns: 1fr; }
+  .nf-grid.n2, .nf-grid.n3, .nf-grid.n4 { grid-template-columns: 1fr 1fr; }
+  .nf-img { border: 0; padding: 0; background: #cbd5e1; border-radius: 12px; overflow: hidden; cursor: zoom-in; display: block; }
+  .nf-img img, .nf-media { width: 100%; max-height: 420px; object-fit: cover; display: block; border-radius: 12px; background: #000; }
+  .nf-grid.n2 .nf-img img, .nf-grid.n3 .nf-img img, .nf-grid.n4 .nf-img img, .nf-grid.n2 .nf-media, .nf-grid.n3 .nf-media, .nf-grid.n4 .nf-media { aspect-ratio: 1; max-height: none; }
+  .nf-foot { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .nf-rwrap { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .nf-rep { border: 1px solid rgba(6,59,70,.2); background: rgba(255,255,255,.7); color: #063B46; font: 700 12px Inter, sans-serif; padding: 6px 12px; border-radius: 9999px; cursor: pointer; transition: background .15s, transform .15s; }
+  .nf-rep:hover { background: #fff; transform: translateY(-1px); }
+  .nf-rdone { font: 600 12px Inter, sans-serif; color: #6B7280; padding: 6px 4px; }
+  .nf-like { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(6,59,70,.2); background: rgba(255,255,255,.7); color: #063B46; font: 700 12px Inter, sans-serif; padding: 6px 14px; border-radius: 9999px; cursor: pointer; }
+  .nf-like.on { background: #fee2e2; color: #b91c1c; border-color: rgba(185,28,28,.35); }
+  .nf-empty { text-align: center; font-size: 13px; color: #475569; padding: 24px 8px; background: rgba(255,255,255,.6); border-radius: 16px; border: 1px dashed rgba(6,59,70,.3); margin: 0; }
+</style><script src="dialog.js"></script><script src="theme.js"></script></head>
+<body data-page="feed" class="glass-page flex flex-col h-[100dvh] text-textDark font-sans">
+<script src="nav-early.js"></script>
+<div class="px-5 pt-7 pb-4 bg-tealDark text-white shrink-0"><h1 class="font-serif text-2xl font-bold">Feed</h1><p class="text-turquoise text-xs mt-0.5 font-semibold">Camarines Norte, Bicol Region</p></div>
+
+<div class="flex-1 overflow-y-auto pb-8 p-5 hide-scrollbar">
+    <section id="newsfeed" aria-labelledby="nfTitle">
+        <h2 id="nfTitle" class="nf-h2">Newsfeed</h2>
+        <div id="nfBox" class="nf-box">
+            <label for="nfText" class="sr-only">Write a post</label>
+            <textarea id="nfText" class="nf-field" maxlength="500" placeholder="What did you see today?"></textarea>
+            <div class="nf-row">
+                <input id="nfPlace" class="nf-field" maxlength="60" placeholder="Place (optional)" aria-label="Place (optional)">
+                <button id="nfPick" type="button" class="nf-btn alt">+ Photo / Video</button>
+                <button id="nfPost" type="button" class="nf-btn">Post</button>
+            </div>
+            <input id="nfFiles" type="file" accept="image/*,video/*" multiple hidden>
+            <div id="nfPrev" class="nf-prev"></div>
+            <p id="nfMsg" class="nf-msg" role="status"></p>
+        </div>
+        <div id="nfFeed" class="nf-feed"></div>
+    </section>
+</div>
+
+<div id="nfView" class="nf-view" hidden><button id="nfClose" type="button" aria-label="Close">&times;</button><img id="nfViewImg" alt=""><p id="nfViewCap"></p></div>
+
+<script defer src="newsfeed.js"></script>
+<script defer src="supabase.js"></script>
+<script defer src="image-compress.js"></script>
+<script defer src="sync.js"></script>
+<script defer src="bundle.js"></script>
+<script defer src="tara-fab.js"></script>
+<script src="tara-voice.js"></script>
+<script defer src="tara-ai.js"></script>
+<script src="notice-bar.js"></script>
+<script src="user-notify.js"></script>
+<script defer src="card.js"></script>
+<script src="footer.js"></script>
+<script defer src="site-sync.js"></script>
+<script src="all-places.js"></script>
+<script src="extras.js"></script>
+</body></html>
